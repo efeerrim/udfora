@@ -36,10 +36,18 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          toolchain: stable
+          toolchain: "1.100.1" # Same rustfmt and Clippy as the beta build.
           components: rustfmt
       - run: cargo fmt --all -- --check
-      - run: find scripts packaging -name '*.sh' -exec shellcheck {} +
+      - name: Check shell scripts with the same ShellCheck as FULL
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 \
+            -o shellcheck.tar.xz https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz
+          echo '28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellcheck.tar.xz' | sha256sum --check
+          tar -xJf shellcheck.tar.xz shellcheck-v0.12.0/shellcheck
+          cd "$GITHUB_WORKSPACE"
+          find scripts packaging -name '*.sh' -exec "$RUNNER_TEMP/shellcheck-v0.12.0/shellcheck" {} +
       - run: scripts/check-package-privacy.sh
       - run: scripts/test-distribution.sh
 
@@ -63,7 +71,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          toolchain: stable
+          toolchain: "1.100.1" # Same rustfmt and Clippy as the beta build.
           components: clippy
       - name: Install Linux desktop libraries
         if: runner.os == 'Linux'

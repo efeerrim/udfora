@@ -1,6 +1,6 @@
 # Test policy
 
-Use synthetic material and a private output directory. Never attach a real case file or a complete test log to an issue. The conversion, screen and signature checks answer different questions. [Phase 04](PHASE-04.md) records the current results.
+Use synthetic material and a private output directory. Never attach a real case file or a complete test log to an issue. The conversion, screen and signature checks answer different questions. See the [earlier measurements](PHASE-04.md) and [device checks](PHASE-05.md) for the scope of each result.
 
 | Tier | When | Evidence |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Choose the target that guards the change. Preserve the existing case and add a [
 
 The primary workspace run enables `--all-features` to preserve the original codec regressions. Recheck the beta choices with `--no-default-features` for the CLI, platform, media path and workspace compilation. The standalone notices example checks both locked metadata and the filtered registry. Keep counts of distinct tests separate from runs across configurations.
 
-The local wrapper needs Bash, Cargo, rustfmt, Clippy, ShellCheck, actionlint and cargo-deny. The advisory DB and dependency acquisition are build-time operations. They are separate from conversion. For required office checks provide a trusted installation of Writer, Calc and the test fonts. Run as a regular user.
+For the beta, use Rust 1.100.1 with matching rustfmt and Clippy, ShellCheck 0.12.0, actionlint 1.7.12 and cargo-deny 0.22.3. The local wrapper needs Bash and Cargo. CI checks the minimum Rust version separately. The beta build and the lint jobs use the same Rust toolchain so that a new lint on a hosted runner cannot silently change the release criteria. The advisory DB and dependency acquisition are build-time operations. They are separate from conversion. For required office checks provide a trusted installation of Writer, Calc and the test fonts. Run as a regular user.
 
 ```sh
 UDFORA_REQUIRE_LIBREOFFICE=1 UDFORA_CHECK_LOGS=.local-fixtures/full-local scripts/check.sh full

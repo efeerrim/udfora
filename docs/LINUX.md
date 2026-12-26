@@ -15,7 +15,7 @@ Bütünlüğü doğrulamaya yardımcı olan `SHA256SUMS` dosyası imza yerine ge
 
 ### Fedora, Ubuntu, Debian ve Linux Mint
 
-Fedora için `.rpm`, Ubuntu, Debian veya Linux Mint için `.deb` dosyasını seçin. Intel ve AMD 64 bit işlemciler için etiketler `x86_64` veya `amd64`, ARM için `aarch64` veya `arm64`. Dağıtımınız paketin istediği glibc sürümünü sağlamıyorsa kurulumu durdurun. Sistem kitaplıklarını elle değiştirmeyin. Bu özel denemede paketler imzasızdır.
+Fedora için `.rpm`, Ubuntu, Debian veya Linux Mint için `.deb` dosyasını seçin. Intel ve AMD 64 bit işlemciler için etiketler `x86_64` veya `amd64`, ARM için `aarch64` veya `arm64`. Dağıtımınız paketin istediği glibc sürümünü sağlamıyorsa kurulumu durdurun. Sistem kitaplıklarını elle değiştirmeyin. Beta paketleri imzasızdır.
 
 Dosyayı sisteminizin paket yöneticisiyle açın. Kurulumdan sonra her kullanıcı Udfora'nın **Ayarlar** bölümünden sağ tık komutlarını etkinleştirebilir. Güncellemeyi paket yöneticisinden yapın. Kaldırmadan önce aynı bölümden komutları kapatın. Sistem paketi kullanıcıların ev dizinlerini değiştirmez. Erken kaldırdıysanız özgün arşivdeki `bin/udfora menu uninstall` komutunu o hesapla çalıştırabilirsiniz.
 
@@ -50,7 +50,7 @@ The checksums detect changed files. They cannot establish who built the package.
 
 ### Fedora, Ubuntu, Debian and Linux Mint
 
-Choose the `.rpm` for Fedora or the `.deb` for Ubuntu, Debian or Linux Mint. Use `x86_64` or `amd64` for 64-bit Intel and AMD, `aarch64` or `arm64` for 64-bit ARM. Stop if your distribution cannot satisfy the glibc requirement. Do not replace system libraries manually. These private test packages are unsigned.
+Choose the `.rpm` for Fedora or the `.deb` for Ubuntu, Debian or Linux Mint. Use `x86_64` or `amd64` for 64-bit Intel and AMD, `aarch64` or `arm64` for 64-bit ARM. Stop if your distribution cannot satisfy the glibc requirement. Do not replace system libraries manually. The beta packages are unsigned.
 
 Open the file in your package manager and enable the file-manager commands in Udfora **Settings** for each account that needs them. Use the package manager for updates. Disable the actions in Settings before removal. System package operations leave user profiles alone. If the package was removed first, run `bin/udfora menu uninstall` from the original portable archive as the affected user.
 
