@@ -2,7 +2,7 @@
 
 ## Türkçe
 
-[Windows x64 ve ARM64 beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) imzasız ve deneyseldir. Gerçek cihaz doğrulaması bekleniyor. Windows güvenlik ilkesi çalıştırmayı engellerse korumaları kapatmayın. Yalnızca sentetik belgeler kullanın.
+[Windows x64 ve ARM64 paketleri](../../docs/USAGE-TR.md#windows-10-ve-11) imzasızdır. İki mimaride de [otomatik testler geçti](https://github.com/efeerrim/udfora/actions/runs/52000262990). Kurulum ve sağ tık komutları henüz fiziksel cihazda doğrulanmadı. Windows güvenlik ilkesi çalıştırmayı engellerse korumaları kapatmayın. Yalnızca sentetik belgeler kullanın.
 
 1. Udfora’yı kapatın. İşlemcinize uygun `setup-unsigned.exe` dosyasını açın. Kurucu yalnızca bu hesap için Başlat kısayolu ekler. **Dosya Gezgini sağ tıklama komutları** ilk kurulumda seçilidir. Windows PowerShell kullanımı kısıtlıysa bu seçimi kaldırın.
 2. Uygulama kapalıyken bir belgeye sağ tıklayın. Windows 11’de **Daha fazla seçenek göster**’i açın. **UDF'ye dönüştür** veya **UDF'ye dönüştür ve aç** komutunu seçin. Çıktı kaynak klasörüne yazılır. Ad çakışırsa mevcut UDF korunur. Görsel koruma kullanıldığında metin arama ve düzenleme kaybolabilir.
@@ -19,7 +19,7 @@ Deneme hesabında iki sentetik belgeyi birlikte seçin. Adlarda Türkçe harf, b
 
 ## English
 
-[Windows x64 and ARM64 packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) are unsigned and experimental. Native hardware checks are pending. Start with synthetic documents. Respect Windows security policy. If it blocks execution, stop and obtain a trusted build.
+[Windows x64 and ARM64 packages](../../docs/USAGE-EN.md#windows-10-and-11) are unsigned. Both architectures [passed automated tests](https://github.com/efeerrim/udfora/actions/runs/52000262990). Installation and context menu actions still need physical device checks. Start with synthetic documents. Respect Windows security policy. If it blocks execution, stop and obtain a trusted build.
 
 - Close Udfora before installing or updating. Run the matching `setup-unsigned.exe` for a Start shortcut and two optional per-user Explorer commands. **Explorer right-click commands** is selected on first install. Clear it where Windows PowerShell is restricted. Updates remember the current menu state. Remove the app in Windows Settings → Apps.
 - With Udfora closed, right-click a document. On Windows 11 choose **Show more options**. Choose **Convert to UDF** or **Convert to UDF and Open**. Auto saves beside the input and refuses a name collision. Pages saved as images can lose search and editing. The result window closes after 15 seconds or on Enter.

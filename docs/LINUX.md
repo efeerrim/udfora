@@ -2,7 +2,7 @@
 
 ## Türkçe
 
-[Beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) imzasızdır. ARM64 sürümü deneyseldir. Fiziksel ARM64 cihaz testi bekleniyor. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
+[Beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) imzasızdır. ARM64 otomatik testleri geçti. ARM64 kurulumu ve sağ tık menüsü henüz fiziksel cihazda doğrulanmadı. [Pardus 25 kurulumu](USAGE-TR.md#pardus-25) için aynı DEB paketini kullanın. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
 
 ### Kullanıcı kurulumu
 
@@ -37,7 +37,7 @@ Kaldırma işlemi Udfora komutlarını siler. Dosya yöneticisinin izlediği ort
 
 ## English
 
-The [beta packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) are unsigned. The ARM64 build is experimental and needs native hardware testing. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
+The [beta packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) are unsigned. ARM64 passed automated tests. Its installer and menu still need physical device checks. [Pardus 25](USAGE-EN.md#pardus-25) uses the same DEB. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
 
 ### Per-user installation
 
@@ -80,6 +80,16 @@ packaging/linux/test-deb.sh /tmp/udfora-linux-build
 - The builder detects amd64 and arm64 ELF binaries. To package a prebuilt pair, set `UDFORA_BIN_DIR` to a trusted directory containing both binaries compiled with `--no-default-features`. A staged tree from `scripts/package-notices.sh` can be reused with `UDFORA_NOTICES_DIR`. For a cross-build, set `UDFORA_RUNNER` to one absolute emulator path and supply the matching sysroot using the emulator's own environment, such as `QEMU_LD_PREFIX`. The builder runs only the CLI version and format checks through that emulator. Use `package.txt` to check the actual glibc floor.
 - Run the smoke tests on the target architecture. The first uses a temporary HOME and checks the portable lifecycle, ownership conflicts, source preservation, local MIME handling and the extracted system package contents. It checks executable bytes against the portable copy. The second runs dpkg inside a disposable user and network namespace with a private database populated from the installed dependency versions. It checks installation, reinstallation, account action registration, conversion, action removal and purge. Test the distribution's GUI installer and system cache triggers separately in a clean VM before release.
 - A per-user archive keeps the CLI path stable between upgrades. DEB and RPM add distribution dependency handling. Our [RPM spec](../packaging/linux/udfora.spec) packages the verified payload and keeps ELF dependency generation enabled. It is an application RPM, independent of the Fedora repositories. In a disposable Fedora installation, install the matching RPM with the system package manager, inspect dependencies, run `rpm -V udfora`, test both actions in Dolphin, reinstall, remove the actions and uninstall. Verify the documents survive, the MIME and launcher entries disappear and no background process remains. Repeat on each RPM distribution before claiming support. An [AppImage](https://docs.appimage.org/reference/best-practices.html) needs a stable external launcher across mounts and updates. [Flatpak filesystem permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html) and host renderer access require a separate integration design. Neither is included here.
+
+### Pardus 25.2
+
+The existing [amd64 DEB](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb) has SHA-256 `6f2fd247daded50e77f51d03f0956b4b444d8df35026ea318718a74df6a8794c`. The [Pardus 25 series](https://pardus.org.tr/surumler/) uses the same package as Debian. This is a local compatibility check, with no endorsement from Pardus.
+
+- Isolated x86-64 userspace from the signed Pardus indices for [yirmibes](https://depo.pardus.org.tr/pardus/dists/yirmibes/InRelease) and [yirmibes-deb](https://depo.pardus.org.tr/pardus/dists/yirmibes-deb/InRelease), with base-files 13.8+pardus25.2.2, libc6 2.41, X11 on a virtual display and an isolated session bus. The kernel came from the Linux host. File ownership was simulated during package management. No network was available during conversion.
+- APT installed the DEB and resolved dependencies. Package audit, dependency and integrity checks succeeded. [Pardus Package Installer](https://apps.pardus.org.tr/app/pardus-package-installer) 0.7.1 displayed the package and version. The graphical authorization step was not exercised.
+- With the Udfora window closed, Thunar 4.20.2 **Send To** and Nautilus 48.3 **Scripts** each converted the same synthetic DOCX through the visible menu. The Iced window also converted it in Automatic mode. All three produced byte-identical, structurally valid UDFs and preserved the original SHA-256. The simple input required no LibreOffice. This test makes no assertion about the official editor, signing, a physical desktop, Wayland or ARM64.
+- Menu removal cleared the nine user-level registrations. APT removed Udfora and dependency checks passed afterwards.
+- Both distributed DEBs require libc6 ≥ 2.39. The checked `yirmiuc-deb` index for Pardus 23 provides 2.36. Do not force this package onto that release.
 
 ### Targeted Phase 05 checks
 

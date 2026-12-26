@@ -13,7 +13,7 @@ case $2 in
     universal) slices=(arm64 x86_64) ;;
     *) fail 'Unknown architecture / Bilinmeyen mimari' ;;
 esac
-for tool in plutil iconutil sips lipo otool hdiutil; do
+for tool in plutil iconutil lipo otool hdiutil; do
     command -v "$tool" >/dev/null || fail "Missing tool / Eksik araç  $tool"
 done
 mkdir -- "$1"
@@ -79,19 +79,10 @@ done
 for file in LICENSE LICENSES/third-party/ASSESSMENT.tsv NOTICE THIRD-PARTY-NOTICES.md; do
     cmp "$file" "$res/licenses/$file"
 done
-icons="$work/Udfora.iconset"
-mkdir "$icons"
-for points in 16 32 128 256 512; do
-    for scale in 1 2; do
-        size=$((points * scale))
-        suffix=''
-        if [[ $scale == 2 ]]; then suffix='@2x'; fi
-        sips -z "$size" "$size" packaging/assets/udfora.png \
-            --out "$icons/icon_${points}x${points}$suffix.png" >/dev/null
-    done
-done
-iconutil -c icns -o "$res/Udfora.icns" "$icons"
-test -s "$res/Udfora.icns"
+# Keep the original SVG renders, including the 1024 px Retina representation.
+install -m 644 packaging/assets/udfora.icns "$res/Udfora.icns"
+iconutil -c iconset "$res/Udfora.icns" -o "$work/Udfora.iconset"
+test -s "$work/Udfora.iconset/icon_512x512@2x.png"
 cp packaging/macos/README.md "$work/volume/"
 find "$work/volume" -type d -exec chmod 755 {} +
 find "$res" -type f -exec chmod 644 {} +

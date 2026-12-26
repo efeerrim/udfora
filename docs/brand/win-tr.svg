@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="68" viewBox="0 0 336 68" role="img" aria-labelledby="name">
+  <title id="name">Windows için İndir · Windows 10 / 11  ·  x64  ·  EXE</title>
+  <rect x="1" y="2" width="334" height="64" rx="13" fill="#124FE4" stroke="#3F7DFF"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="19" y="30" fill="#FFF" font-size="19" font-weight="700" letter-spacing="-.3">Windows için İndir</text>
+    <text x="19" y="51" fill="#EEF4FF" font-size="14">Windows 10 / 11  ·  x64  ·  EXE</text>
+  </g>
+  <path d="M301 22v16m-7-7 7 7 7-7m-17 9v3q0 2 2 2h16q2 0 2-2v-3" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

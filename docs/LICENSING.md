@@ -45,12 +45,35 @@ The [decision table](../LICENSES/third-party/ASSESSMENT.tsv) retains all 25 raw 
 
 | What is included | Decision for this lockfile |
 | --- | --- |
-| Seven active generated sets on both Mac architectures | dispatch2 plus objc2 AppKit, CoreFoundation, CoreGraphics, Foundation, QuartzCore and UniformTypeIdentifiers. Hold the DMG with its corresponding source pending a documented basis for redistributing the generated material. Include older AppKit and Foundation 0.2.2 in that decision. |
-| Six additional generated sets in the full vendor archive | CloudKit, CoreData, CoreImage, CoreText, CoreVideo and IOSurface. Hold the all-target bundle including other inactive generations. |
+| Seven active **flagged** sets on both Mac architectures | dispatch2 plus objc2 AppKit, CoreFoundation, CoreGraphics, Foundation, QuartzCore and UniformTypeIdentifiers. Hold the DMG with its corresponding source pending a documented basis for redistributing the generated material. Include older AppKit and Foundation 0.2.2 in that decision. |
+| Six additional **flagged** sets in the full vendor archive | CloudKit, CoreData, CoreImage, CoreText, CoreVideo and IOSurface. Hold the all-target bundle including other inactive generations. |
 | First-party Git tree | Includes dependency references, fixture provenance and attribution. Contains no vendored binding sources or SDK. No Apple-source hold identified for these project files. |
 | Linux and Windows with their scoped source | No held crate archives. Inactive crates have public Cargo index records solely to resolve the original lockfile. A full vendor tarball would reintroduce the hold. |
 
 The MIT-only generated release is objc2-foundation 0.3.2. For the other twelve flagged releases, retain the available Zlib terms and all applicable credits. Those Rust licensing choices cover the authors' grants. Review actual SDK-derived content, the applicable agreement, earlier contributors and any open-source exceptions before sharing Mac artifacts. No direct GPL conflict was identified in the declared Rust licenses.
+
+#### Mac dependency follow-up
+
+The table describes what the notice scanner flagged. A separate inspection of the pinned archives found older generated sets that do not ship the SDK note. Keep the existing thirteen decisions and review those older files too before distributing a Mac build or an all-target vendor archive. See [the open distribution question](https://github.com/efeerrim/udfora/issues/1).
+
+- Compare normal and build dependencies for `udfora-desktop` and `udfora-cli` separately. On both Apple Silicon and Intel, `dispatch2 0.3.1` comes through `rfd` for the desktop and `ctrlc` for the CLI. Shipping only the CLI would still require reviewing that source.
+- Both desktop graphs also include [AppKit 0.2.2](https://github.com/madsmtm/objc2/blob/e282618be4c3a3b9542957e0c8540e9588472ce8/framework-crates/objc2-app-kit/translation-config.toml) and [Foundation 0.2.2](https://github.com/madsmtm/objc2/blob/e282618be4c3a3b9542957e0c8540e9588472ce8/framework-crates/objc2-foundation/translation-config.toml) through the window and clipboard stacks. Their locked archives contain 279 and 168 Rust files respectively under `src/generated/`. The manifests declare MIT. The [license at that revision](https://github.com/madsmtm/objc2/blob/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt) matches the [retained notice](../LICENSES/third-party/texts/objc2-mit.txt) byte for byte. This settles the location of the Rust notice. The separate [SDK question](https://github.com/madsmtm/objc2/blob/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE.md#apple-sdks) remains open.
+- Twelve further 0.2.2 sets occur only in a full dependency archive for this comparison. They cover CloudKit, Contacts, CoreData, CoreImage, CoreLocation, LinkPresentation, Metal, QuartzCore, Symbols, UIKit, UniformTypeIdentifiers and UserNotifications. The broader inventory therefore contains nine generated package versions on each desktop target and eighteen more in the full archive. These counts describe the scope of review. No infringement determination has been made.
+- Checked SHA-256 against `Cargo.lock` for each of those 27 archives. None of their crate payloads appear in the published Linux and Windows source bundle. Index entries for dependency resolution are expected. The first-party Mac packaging files and icon remain in the project.
+
+To reproduce the graph check without building the app, run the following in a checkout with the locked dependencies already cached. Inspect the matching crate archives and `.cargo_vcs_info.json` separately before making any decision on distribution.
+
+```sh
+for target in aarch64-apple-darwin x86_64-apple-darwin
+do
+  for app in udfora-desktop udfora-cli
+  do
+    cargo tree --locked --offline --no-default-features --target "$target" \
+      -p "$app" --edges normal,build --prefix none --format '{p}' |
+      grep -E '^(objc2-|dispatch2 )' | cut -d ' ' -f 1,2 | sort -u
+  done
+done
+```
 
 ### Desktop fonts
 

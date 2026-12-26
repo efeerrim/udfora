@@ -1,0 +1,54 @@
+name: "Belgemde bir fark var"
+description: "Bir sayı, tablo, görsel ya da sayfa değişti veya belge dönüştürülemedi."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu sayfa herkese açık. Gerçek belge, ekran görüntüsü, dosya adı, kişi bilgisi, dava numarası veya imza bilgisi eklemeyin. Uydurma bir örnek yeterli.
+        Güvenlik veya gizlilik sorunu için [özel bildirim kanalını](https://github.com/efeerrim/udfora/security/advisories/new) kullanın.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: "Hangi konuda yardıma ihtiyacınız var?"
+      options:
+        - "Sayı veya metin farklı"
+        - "Satır, tablo veya sayfa kaydı"
+        - "Görsel eksik veya kesildi"
+        - "Dönüşüm durdu"
+        - "UDF açılmadı"
+        - "Başka bir sorun"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: "Hangi sistemi kullanıyorsunuz?"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Pardus"
+        - "Ubuntu / Debian / Linux Mint"
+        - "Fedora"
+        - "Diğer Linux"
+        - "macOS"
+        - "Diğer veya bilmiyorum"
+  - type: textarea
+    id: experience
+    attributes:
+      label: "Ne yaptınız ve ne oldu?"
+      description: "Beklediğiniz sonucu ve gördüğünüz farkı birkaç cümleyle anlatın."
+      placeholder: "Örnek bir Word dosyasını sağ tıklayarak dönüştürdüm. İkinci sayfadaki tablo başlığı UDF’de görünmedi."
+    validations:
+      required: true
+  - type: input
+    id: details
+    attributes:
+      label: "Varsa ek bilgi (isteğe bağlı)"
+      description: "Biliyorsanız Udfora sürümünü, dosya türünü veya uyarı kodunu yazın. Teknik bilgi gerekmez."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Göndermeden önce"
+      options:
+        - label: "Gerçek belge, kişisel veri veya gizli bilgi paylaşmadım."
+          required: true

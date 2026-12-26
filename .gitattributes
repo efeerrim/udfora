@@ -7,6 +7,7 @@
 LICENSE text eol=lf
 LICENSES/third-party/texts/*.txt -text
 *.png binary
+*.gif binary
 *.ico binary
 *.icns binary
 *.heic binary

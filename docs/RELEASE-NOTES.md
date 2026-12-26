@@ -1,6 +1,6 @@
 # Udfora v0.1.0-beta.1
 
-[Türkçe](#türkçe) · [English](#english) · [Formats](../README.md#conversion-and-limitations) · [Distribution](DISTRIBUTION.md)
+[Türkçe](#türkçe) · [English](#english) · [Dosya türleri](../README.md#hangi-dosyaları-dönüştürebilirim) · [Formats](../README.en.md#supported-files) · [Distribution](DISTRIBUTION.md)
 
 ## Türkçe
 
@@ -10,8 +10,8 @@ Udfora’nın ilk açık betası, 16 belge ve görsel ailesini bilgisayarınızd
 
 ### Kurulum ve ilk dönüşüm
 
-- [Kurulum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/INSTALL.txt) · [Paketler](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) · [SHA-256 özetleri](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) · [Türkçe kullanım](USAGE-TR.md)
-- Linux için DEB, RPM ve kullanıcı arşivi, Windows için EXE ve taşınabilir ZIP bulunuyor. Tümü **imzasız**. **Linux ARM64 ve her iki Windows sürümü deneysel**. Gerçek cihaz kontrolleri bekleniyor. Güvenlik kurallarını devre dışı bırakmayın.
+- [Kurulum](USAGE-TR.md) · [Paketler](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) · [SHA-256 özetleri](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS)
+- Linux için DEB, RPM ve kullanıcı arşivi, Windows için EXE ve taşınabilir ZIP bulunuyor. Tümü **imzasız**. Linux ARM64 ve her iki Windows sürümünde otomatik testler geçti. Kurulum ve sağ tık henüz fiziksel cihazlarda doğrulanmadı. Güvenlik kurallarını devre dışı bırakmayın.
 - Bir veya birkaç sentetik dosyaya sağ tıklayın. **UDF'ye dönüştür** ya da **UDF'ye dönüştür ve aç** komutunu seçin. Windows 11’de **Daha fazla seçenek göster** menüsüne bakın. Wayland’da sürükleme çalışmazsa dosya seçiciyi kullanın.
 - Otomatik mod gerektiğinde sayfaları görüntü olarak saklayabilir. Bu durumda arama ve düzenleme kaybolabilir. Gerekli kontroller başarısız olursa işlem durur. Uygulama özgün dosyayı değiştirmez. Görüntüleyici açılmazsa kaydedilen UDF'yi ayrıca açabilirsiniz.
 
@@ -34,8 +34,8 @@ The first public Udfora beta converts 16 input families to unsigned UYAP `.udf` 
 
 ### Installation and first conversion
 
-- [Installation](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/INSTALL.txt) · [Packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) · [SHA-256 hashes](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) · [English guide](USAGE-EN.md)
-- Linux offers DEB, RPM and per-user archives. Windows offers EXE installers and portable ZIPs. All are **unsigned**. **Linux ARM64 and both Windows targets are experimental** pending real-device verification. Respect security warnings and organizational policy.
+- [Installation](USAGE-EN.md) · [Packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) · [SHA-256 hashes](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS)
+- Linux offers DEB, RPM and per-user archives. Windows offers EXE installers and portable ZIPs. All are **unsigned**. Linux ARM64 and both Windows builds passed automated tests. Physical installation and context menu checks remain open. Respect security warnings and organizational policy.
 - Right-click one or more synthetic files and choose **Convert to UDF** or **Convert to UDF and Open**. Look under **Show more options** on Windows 11. Use the picker where Wayland file drop is unavailable.
 - Auto can preserve a complex page as an image. This can prevent text search and editing. A failed required check stops conversion. Originals stay intact. If the viewer fails to launch, you can still open a successfully saved file separately.
 
@@ -44,6 +44,6 @@ The first public Udfora beta converts 16 input families to unsigned UYAP `.udf` 
 - Office layouts may require a local LibreOffice installation. A symbol can copy correctly but print as a blank box. The beta refuses the [known missing-glyph case](LOCAL-RENDERING.md#missing-glyphs). Check symbols and digits at high zoom in any PDF exported by the original application.
 - On sample D16, Writer crops 23.9 points from the photo on page 10. Auto and Visual refuse that file. In Editable, five of 75 items start one page early. If placement matters, consider a separate PDF after confirming completeness in the original application.
 - [100-page results](PHASE-05.md) apply only to the tested files. Two OCR discrepancies among 1,200 measurements cannot establish print quality. [Physical printing](PRINT-CHECK.md) and [electronic signatures](IMZA-DENEMESI.md) remain unverified. Udfora neither signs documents nor copies existing signatures.
-- The HEIC/HEIF decoder is absent from the packages and disabled by default in source. The macOS package and full vendor archive are withheld pending review of Apple component source redistribution rights.
+- The HEIC/HEIF decoder is absent from the packages and disabled by default in source. macOS development continues. The Mac download and full vendor archive require a review of the rights to redistribute Apple component source.
 
 [GPL-3.0-or-later](../LICENSE) · [Matching Linux and Windows source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) · [Third-party notices](../THIRD-PARTY-NOTICES.md). Use this scoped archive for the offline build dependencies. Share only synthetic examples in issue reports.

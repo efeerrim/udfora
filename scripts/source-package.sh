@@ -23,7 +23,7 @@ if [[ $scoped == yes ]]; then archive="udfora-$version-linux-windows-source.tar.
 work=$(mktemp -d "$out/.staging.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 files=(Cargo.toml Cargo.lock rustfmt.toml deny.toml .gitignore .gitattributes LICENSE NOTICE
-       AGENTS.md CONTRIBUTING.md README.md README.tr.md SECURITY.md THIRD-PARTY-NOTICES.md)
+       AGENTS.md CONTRIBUTING.md README.md README.en.md SECURITY.md THIRD-PARTY-NOTICES.md)
 dirs=(.github crates docs LICENSES packaging scripts tests)
 for directory in "${dirs[@]}"; do
     [[ -d $directory && ! -L $directory && $out != "$project/$directory"* ]] ||
@@ -36,7 +36,15 @@ while IFS= read -r -d '' file; do
         crates/*.rs|crates/*/Cargo.toml|docs/*.md|LICENSES/*.txt|LICENSES/*.tsv|LICENSES/*.md|\
         .github/*.md|.github/*.yml|packaging/*.sh|packaging/*.ps1|packaging/*.nsi|packaging/*.md|\
         packaging/*.rc|packaging/*.manifest|packaging/*.in|packaging/*.desktop|packaging/*.xml|packaging/assets/udfora.svg|\
-        packaging/linux/udfora.spec|\
+        packaging/linux/udfora.spec|packaging/assets/udfora.icns|\
+        docs/brand/banner-light.svg|docs/brand/banner-dark.svg|docs/brand/social-preview.svg|docs/brand/social-preview.png|\
+        docs/brand/win-tr.svg|docs/brand/win-en.svg|docs/brand/pardus-tr.svg|docs/brand/pardus-en.svg|\
+        docs/brand/deb-tr.svg|docs/brand/deb-en.svg|docs/brand/rpm-tr.svg|docs/brand/rpm-en.svg|\
+        docs/brand/linux-tr.svg|docs/brand/linux-en.svg|docs/images/nautilus-tr.png|\
+        docs/images/context-tr.gif|docs/images/context-en.gif|docs/images/context-tr.png|docs/images/context-en.png|\
+        docs/images/menu-tr.png|docs/images/menu-en.png|docs/images/pardus-install-tr.png|docs/images/pardus-install-en.png|\
+        docs/images/preview-light-tr.png|docs/images/preview-dark-tr.png|\
+        docs/images/preview-light-en.png|docs/images/preview-dark-en.png|\
         packaging/assets/udfora.png|packaging/assets/udfora.ico|scripts/*.sh|tests/*.rs|tests/*.md|\
         tests/golden/turkish_legal_petition.content.xml|tests/fixtures/alpha.heic|tests/fixtures/blocks.heic|\
         tests/fixtures/collection.heic|tests/fixtures/rotated.heic|tests/fixtures/thumbnail.heic) ;;

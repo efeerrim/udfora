@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Kurulum ve ilk dönüşüm"
+    url: https://github.com/efeerrim/udfora/blob/main/docs/USAGE-TR.md
+    about: "İndirme, paket seçimi ve sağ tık komutlarını resimli rehberde bulun."
+  - name: "Güvenlik sorununu özel olarak bildirin · Report privately"
+    url: https://github.com/efeerrim/udfora/security/advisories/new
+    about: "Güvenlik ayrıntılarını herkese açık yazmayın. Keep security details private."

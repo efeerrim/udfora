@@ -13,7 +13,7 @@ mkdir -p "$repo"/{scripts,crates,docs,LICENSES/third-party,packaging,tests,.gith
 cp scripts/{package-version,source-package,verify-dist,check-registry}.sh "$repo/scripts"
 cd "$repo"
 touch Cargo.lock rustfmt.toml deny.toml .gitignore .gitattributes LICENSE NOTICE AGENTS.md \
-      CONTRIBUTING.md README.md README.tr.md SECURITY.md THIRD-PARTY-NOTICES.md
+      CONTRIBUTING.md README.md README.en.md SECURITY.md THIRD-PARTY-NOTICES.md
 for bad in 1.2.3-beta.0 1.2.3-beta.01 1.2.3-beta.9999 1.2.3-beta.1+local ../1.2.3; do
     printf 'version = "%s"\n' "$bad" > Cargo.toml
     if scripts/package-version.sh > /dev/null 2>&1; then exit 1; fi
@@ -33,6 +33,12 @@ printf 'version = "1.2.3"\n' > Cargo.toml
 test "$(scripts/package-version.sh linux)" = 1.2.3
 test "$(scripts/package-version.sh windows)" = 1.2.3.9999
 printf 'test\n' > docs/example.md
+mkdir -p docs/images docs/brand packaging/assets
+touch docs/images/context-tr.gif docs/brand/banner-light.svg packaging/assets/udfora.icns
+# A private screenshot must not slip in alongside the reviewed illustrations.
+touch docs/images/private.png
+if scripts/source-package.sh --manifest >/dev/null 2>&1; then exit 1; fi
+rm docs/images/private.png
 ledger=LICENSES/third-party/ASSESSMENT.tsv
 printf 'package\treview_item\tcrate_sha256\tpackage_scope\tdisposition\tbasis_and_action\nname\tfile\tsha\tall\thold\tcheck\n' > "$ledger"
 mkdir -p "$out"/{linux-x64,linux-arm64,windows-x64,windows-arm64,source,macos}
