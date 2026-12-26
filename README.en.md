@@ -29,6 +29,83 @@
   <sub>Linux ARM64 &nbsp; <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">DEB&nbsp;(incl.&nbsp;Pardus)</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-aarch64.rpm">Fedora&nbsp;RPM</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.tar.gz">Other&nbsp;Linux</a></sub>
 </p>
 
+<details>
+<summary><strong>Download and install from a Linux terminal</strong> · APT, DNF or tar.gz</summary>
+
+Run just the block for your distribution in Bash **as a regular user**. It detects the architecture, downloads v0.1.0-beta.2 from GitHub and verifies the [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) before installing. Downloading requires internet access, `curl` and `sha256sum`. Packages are unsigned. Stop if your system requires a signature.
+
+Linux packages require glibc 2.39 or later. APT and DNF resolve system dependencies. After installation, select **Settings → Context menu → Install**.
+
+### APT · Pardus 25, Debian, Ubuntu and Linux Mint
+
+```bash
+(
+  set -eu
+  case "$(dpkg --print-architecture)" in
+    amd64) cpu=amd64; sha=ddef0d999e0661cc90552fe1be08677ea4308dbb4f04cc09126570b1bed5806d ;;
+    arm64) cpu=arm64; sha=850fea817c2302f01c7f40eb4ff25fa6deb75bc916cfbb10f6969de64c806f9d ;;
+    *) echo "No package is available for this architecture." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.deb"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  sudo apt install "./$pkg"
+)
+```
+
+### DNF · Fedora
+
+```bash
+(
+  set -eu
+  case "$(rpm --eval '%{_arch}')" in
+    x86_64) cpu=x86_64; sha=360198cfcca1b870a2232129a2516ea690f5dca910a93129962e7fec43c31617 ;;
+    aarch64) cpu=aarch64; sha=028deeab2ea3647716ca3bfacfee52066f93c3f4f797613c1568c0e850b986dc ;;
+    *) echo "No package is available for this architecture." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.rpm"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  sudo dnf install "./$pkg"
+)
+```
+
+### tar.gz · Other Linux distributions
+
+This method installs for your account and adds the menu commands. Check your software manager for `shared-mime-info`, `xdg-utils`, Fontconfig, X11/Wayland, xkbcommon and desktop notification tools. You need GNU tar and gzip. [Update and uninstall](docs/LINUX.md#english)
+
+```bash
+(
+  set -eu
+  command -v update-mime-database >/dev/null || { echo "Install shared-mime-info first."; exit 1; }
+  [ "$(getconf LONG_BIT)" = 64 ]
+  case "$(uname -m)" in
+    x86_64) cpu=amd64; sha=425e4bdd1de3145578f90414009d4b71ecf1dc072dceb391c3f8c0c2f52262ca ;;
+    aarch64) cpu=arm64; sha=7f2707f514ca601cc70b0e8860deec2f708e2d56c4c23b6c200184b0293cf68d ;;
+    *) echo "No package is available for this architecture." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d "$HOME/.udfora-install.XXXXXXXX")
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.tar.gz"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  tar -xzf "$pkg"
+  "./${pkg%.tar.gz}/install.sh"
+)
+```
+
+</details>
+
 <p align="center">
   <strong>macOS — In progress</strong><br>
   There is no macOS download yet.
@@ -106,83 +183,6 @@ Udfora is a free, independent open-source project. It has no official certificat
 **What if a page or value looks different?**
 
 Stop before signing or submitting. Complex tables and full-page photos can shift. [Report the problem](https://github.com/efeerrim/udfora/issues/new/choose) using a made-up example. Keep real documents, file paths and personal information private.
-
-<details>
-<summary><strong>Install from a Linux terminal</strong> · Optional</summary>
-
-Run just the block for your distribution in Bash **as a regular user**. It detects the architecture, downloads v0.1.0-beta.2 from GitHub and verifies the [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) before installing. Downloading requires internet access, `curl` and `sha256sum`. Packages are unsigned. Stop if your system requires a signature.
-
-Linux packages require glibc 2.39 or later. APT and DNF resolve system dependencies. After installation, select **Settings → Context menu → Install**.
-
-### Pardus 25, Debian, Ubuntu and Linux Mint
-
-```bash
-(
-  set -eu
-  case "$(dpkg --print-architecture)" in
-    amd64) cpu=amd64; sha=ddef0d999e0661cc90552fe1be08677ea4308dbb4f04cc09126570b1bed5806d ;;
-    arm64) cpu=arm64; sha=850fea817c2302f01c7f40eb4ff25fa6deb75bc916cfbb10f6969de64c806f9d ;;
-    *) echo "No package is available for this architecture." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d)
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.deb"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  sudo apt install "./$pkg"
-)
-```
-
-### Fedora
-
-```bash
-(
-  set -eu
-  case "$(rpm --eval '%{_arch}')" in
-    x86_64) cpu=x86_64; sha=360198cfcca1b870a2232129a2516ea690f5dca910a93129962e7fec43c31617 ;;
-    aarch64) cpu=aarch64; sha=028deeab2ea3647716ca3bfacfee52066f93c3f4f797613c1568c0e850b986dc ;;
-    *) echo "No package is available for this architecture." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d)
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.rpm"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  sudo dnf install "./$pkg"
-)
-```
-
-### Other Linux distributions
-
-This method installs for your account and adds the menu commands. Check your software manager for `shared-mime-info`, `xdg-utils`, Fontconfig, X11/Wayland, xkbcommon and desktop notification tools. You need GNU tar and gzip. [Update and uninstall](docs/LINUX.md#english)
-
-```bash
-(
-  set -eu
-  command -v update-mime-database >/dev/null || { echo "Install shared-mime-info first."; exit 1; }
-  [ "$(getconf LONG_BIT)" = 64 ]
-  case "$(uname -m)" in
-    x86_64) cpu=amd64; sha=425e4bdd1de3145578f90414009d4b71ecf1dc072dceb391c3f8c0c2f52262ca ;;
-    aarch64) cpu=arm64; sha=7f2707f514ca601cc70b0e8860deec2f708e2d56c4c23b6c200184b0293cf68d ;;
-    *) echo "No package is available for this architecture." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d "$HOME/.udfora-install.XXXXXXXX")
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.tar.gz"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  tar -xzf "$pkg"
-  "./${pkg%.tar.gz}/install.sh"
-)
-```
-
-</details>
 
 ## For developers
 

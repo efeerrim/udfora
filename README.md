@@ -29,6 +29,83 @@
   <sub>Linux ARM64 &nbsp; <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">DEB&nbsp;(Pardus&nbsp;dâhil)</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-aarch64.rpm">Fedora&nbsp;RPM</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.tar.gz">Diğer&nbsp;Linux</a></sub>
 </p>
 
+<details>
+<summary><strong>Linux’ta terminalden indir ve kur</strong> · APT, DNF veya tar.gz</summary>
+
+Yalnızca dağıtımınıza uygun bloğu **normal kullanıcı olarak** Bash’te çalıştırın. Komutlar işlemcinizi seçer, v0.1.0-beta.2 paketini GitHub’dan indirir ve kurulumdan önce [SHA-256 özetini](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) denetler. İndirme için internet, `curl` ve `sha256sum` gerekir. Paketler imzasızdır. İmza zorunluysa kurulumu durdurun.
+
+Linux paketleri glibc 2.39 veya üzerini gerektirir. APT ve DNF sistem bağımlılıklarını çözer. Kurulumdan sonra **Ayarlar → Sağ tıklama menüsü → Ekle** yolunu izleyin.
+
+### APT · Pardus 25, Debian, Ubuntu ve Linux Mint
+
+```bash
+(
+  set -eu
+  case "$(dpkg --print-architecture)" in
+    amd64) cpu=amd64; sha=ddef0d999e0661cc90552fe1be08677ea4308dbb4f04cc09126570b1bed5806d ;;
+    arm64) cpu=arm64; sha=850fea817c2302f01c7f40eb4ff25fa6deb75bc916cfbb10f6969de64c806f9d ;;
+    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.deb"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  sudo apt install "./$pkg"
+)
+```
+
+### DNF · Fedora
+
+```bash
+(
+  set -eu
+  case "$(rpm --eval '%{_arch}')" in
+    x86_64) cpu=x86_64; sha=360198cfcca1b870a2232129a2516ea690f5dca910a93129962e7fec43c31617 ;;
+    aarch64) cpu=aarch64; sha=028deeab2ea3647716ca3bfacfee52066f93c3f4f797613c1568c0e850b986dc ;;
+    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.rpm"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  sudo dnf install "./$pkg"
+)
+```
+
+### tar.gz · Diğer Linux dağıtımları
+
+Bu yöntem yalnızca sizin hesabınıza kurar ve sağ tık komutlarını ekler. Önce yazılım yöneticinizden `shared-mime-info`, `xdg-utils`, Fontconfig, X11/Wayland, xkbcommon ve bildirim araçlarının kurulu olduğundan emin olun. Arşiv için GNU tar ve gzip gerekir. [Güncelleme ve kaldırma](docs/LINUX.md#kullanıcı-kurulumu)
+
+```bash
+(
+  set -eu
+  command -v update-mime-database >/dev/null || { echo "Önce shared-mime-info paketini kurun."; exit 1; }
+  [ "$(getconf LONG_BIT)" = 64 ]
+  case "$(uname -m)" in
+    x86_64) cpu=amd64; sha=425e4bdd1de3145578f90414009d4b71ecf1dc072dceb391c3f8c0c2f52262ca ;;
+    aarch64) cpu=arm64; sha=7f2707f514ca601cc70b0e8860deec2f708e2d56c4c23b6c200184b0293cf68d ;;
+    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
+  esac
+  work=$(mktemp -d "$HOME/.udfora-install.XXXXXXXX")
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.tar.gz"
+  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
+  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
+  tar -xzf "$pkg"
+  "./${pkg%.tar.gz}/install.sh"
+)
+```
+
+</details>
+
 <p align="center">
   <strong>macOS — Geliştirme aşamasında</strong><br>
   Henüz indirilebilir bir macOS sürümü yok.
@@ -106,83 +183,6 @@ Udfora bağımsız, ücretsiz bir açık kaynak projesidir. Adalet Bakanlığı 
 **Bir sayfa veya değer farklı görünürse ne yapmalıyım?**
 
 Belgeyi imzalamayın ya da sisteme yüklemeyin. Özellikle karmaşık tablolarda ve tam sayfa fotoğraflarda kaymalar olabilir. [Sorunu bildirin](https://github.com/efeerrim/udfora/issues/new/choose). Gerçek belgeleri, dosya yollarını veya kişisel bilgileri paylaşmayın.
-
-<details>
-<summary><strong>Linux’ta terminalden kurulum</strong> · İsteğe bağlı</summary>
-
-Yalnızca dağıtımınıza uygun bloğu **normal kullanıcı olarak** Bash’te çalıştırın. Komutlar işlemcinizi seçer, v0.1.0-beta.2 paketini GitHub’dan indirir ve kurulumdan önce [SHA-256 özetini](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) denetler. İndirme için internet, `curl` ve `sha256sum` gerekir. Paketler imzasızdır. İmza zorunluysa kurulumu durdurun.
-
-Linux paketleri glibc 2.39 veya üzerini gerektirir. APT ve DNF sistem bağımlılıklarını çözer. Kurulumdan sonra **Ayarlar → Sağ tıklama menüsü → Ekle** yolunu izleyin.
-
-### Pardus 25, Debian, Ubuntu ve Linux Mint
-
-```bash
-(
-  set -eu
-  case "$(dpkg --print-architecture)" in
-    amd64) cpu=amd64; sha=ddef0d999e0661cc90552fe1be08677ea4308dbb4f04cc09126570b1bed5806d ;;
-    arm64) cpu=arm64; sha=850fea817c2302f01c7f40eb4ff25fa6deb75bc916cfbb10f6969de64c806f9d ;;
-    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d)
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.deb"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  sudo apt install "./$pkg"
-)
-```
-
-### Fedora
-
-```bash
-(
-  set -eu
-  case "$(rpm --eval '%{_arch}')" in
-    x86_64) cpu=x86_64; sha=360198cfcca1b870a2232129a2516ea690f5dca910a93129962e7fec43c31617 ;;
-    aarch64) cpu=aarch64; sha=028deeab2ea3647716ca3bfacfee52066f93c3f4f797613c1568c0e850b986dc ;;
-    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d)
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.rpm"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  sudo dnf install "./$pkg"
-)
-```
-
-### Diğer Linux dağıtımları
-
-Bu yöntem yalnızca sizin hesabınıza kurar ve sağ tık komutlarını ekler. Önce yazılım yöneticinizden `shared-mime-info`, `xdg-utils`, Fontconfig, X11/Wayland, xkbcommon ve bildirim araçlarının kurulu olduğundan emin olun. Arşiv için GNU tar ve gzip gerekir. [Güncelleme ve kaldırma](docs/LINUX.md#kullanıcı-kurulumu)
-
-```bash
-(
-  set -eu
-  command -v update-mime-database >/dev/null || { echo "Önce shared-mime-info paketini kurun."; exit 1; }
-  [ "$(getconf LONG_BIT)" = 64 ]
-  case "$(uname -m)" in
-    x86_64) cpu=amd64; sha=425e4bdd1de3145578f90414009d4b71ecf1dc072dceb391c3f8c0c2f52262ca ;;
-    aarch64) cpu=arm64; sha=7f2707f514ca601cc70b0e8860deec2f708e2d56c4c23b6c200184b0293cf68d ;;
-    *) echo "Bu işlemci için hazır paket yok." >&2; exit 1 ;;
-  esac
-  work=$(mktemp -d "$HOME/.udfora-install.XXXXXXXX")
-  trap 'rm -rf -- "$work"' EXIT
-  cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
-  pkg="udfora-0.1.0-beta.2-linux-$cpu.tar.gz"
-  curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
-  printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
-  tar -xzf "$pkg"
-  "./${pkg%.tar.gz}/install.sh"
-)
-```
-
-</details>
 
 ## Geliştiriciler için
 
