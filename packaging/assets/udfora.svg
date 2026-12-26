@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Udfora</title>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#1e4e79"/>
+  <path fill="#f7f6f2" d="M37 18h35l27 27v55a10 10 0 0 1-10 10H37a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8Z"/>
+  <path fill="#9dc8e6" d="M72 18v19a8 8 0 0 0 8 8h19Z"/>
+  <path d="M47 54v19a17 17 0 0 0 34 0V54" stroke="#1e4e79" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>

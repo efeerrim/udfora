@@ -1,0 +1,35 @@
+[package]
+name = "udfora-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command-line interface for Udfora UYAP UDF conversion, validation, and inspection"
+
+[[bin]]
+name = "udfora"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+heic = ["udfora-convert/heic", "udfora-platform/heic"]
+
+[dependencies]
+clap.workspace = true
+ctrlc = { version = "3.5", features = ["termination"] }
+serde_json.workspace = true
+udfora-convert.workspace = true
+udfora-core.workspace = true
+udfora-platform.workspace = true
+udfora-render.workspace = true
+udfora-udf.workspace = true
+udfora-validate.workspace = true
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+tempfile.workspace = true
+zip.workspace = true

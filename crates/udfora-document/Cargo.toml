@@ -1,0 +1,15 @@
+[package]
+name = "udfora-document"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Format-independent intermediate document model (IR) for Udfora"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+udfora-core.workspace = true

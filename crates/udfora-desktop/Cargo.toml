@@ -1,0 +1,35 @@
+[package]
+name = "udfora-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Native cross-platform Iced desktop application for Udfora"
+
+[[bin]]
+name = "udfora-desktop"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+heic = ["udfora-convert/heic", "udfora-platform/heic"]
+
+[dependencies]
+iced = { workspace = true, features = ["advanced"] }
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+udfora-convert.workspace = true
+udfora-core.workspace = true
+udfora-document.workspace = true
+udfora-platform.workspace = true
+udfora-render.workspace = true
+udfora-udf.workspace = true
+udfora-validate.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+zip.workspace = true

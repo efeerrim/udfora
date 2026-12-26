@@ -1,0 +1,17 @@
+[package]
+name = "udfora-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure-Rust CPU PDF page rasterization and rendered-image diff utilities for Udfora"
+
+[lints]
+workspace = true
+
+[dependencies]
+hayro.workspace = true
+image.workspace = true
+png.workspace = true
+thiserror.workspace = true
+udfora-core.workspace = true

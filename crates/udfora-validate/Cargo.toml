@@ -1,0 +1,18 @@
+[package]
+name = "udfora-validate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "First-class structural, fidelity, and visual verification engine for UYAP UDF documents"
+
+[lints]
+workspace = true
+
+[dependencies]
+roxmltree.workspace = true
+serde.workspace = true
+udfora-core.workspace = true
+udfora-document.workspace = true
+udfora-udf.workspace = true
+unicode-normalization.workspace = true

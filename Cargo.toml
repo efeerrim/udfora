@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/udfora-core",
+    "crates/udfora-document",
+    "crates/udfora-udf",
+    "crates/udfora-render",
+    "crates/udfora-validate",
+    "crates/udfora-convert",
+    "crates/udfora-platform",
+    "crates/udfora-cli",
+    "crates/udfora-desktop",
+]
+
+[workspace.package]
+version = "0.1.0-beta.1"
+edition = "2024"
+rust-version = "1.92"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+
+[workspace.dependencies]
+udfora-core = { version = "=0.1.0-beta.1", path = "crates/udfora-core" }
+udfora-document = { version = "=0.1.0-beta.1", path = "crates/udfora-document" }
+udfora-udf = { version = "=0.1.0-beta.1", path = "crates/udfora-udf" }
+udfora-render = { version = "=0.1.0-beta.1", path = "crates/udfora-render" }
+udfora-validate = { version = "=0.1.0-beta.1", path = "crates/udfora-validate" }
+udfora-convert = { version = "=0.1.0-beta.1", path = "crates/udfora-convert", default-features = false }
+udfora-platform = { version = "=0.1.0-beta.1", path = "crates/udfora-platform", default-features = false }
+
+base64 = "0.23"
+cfb = "0.17"
+clap = { version = "4.6", features = ["derive"] }
+encoding_rs = "0.8"
+hayro = "0.10"
+iced = { version = "0.14", features = ["tokio", "advanced-shaping", "image-without-codecs"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
+lopdf = { version = "0.48", default-features = false }
+open = { version = "5.4", features = ["shellexecute-on-windows"] }
+png = "0.18"
+proptest = "1.12"
+quick-xml = "0.43"
+rfd = "0.18"
+roxmltree = "0.21"
+rustix = { version = "1.1", default-features = false, features = ["std", "process"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3.27"
+thiserror = "2.0"
+tiff = "0.9"
+unicode-normalization = "0.1"
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+zune-heic = { version = "0.5.3", default-features = false }
