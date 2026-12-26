@@ -1,0 +1,19 @@
+Redistributor's attribution for three MIT packages
+Üç MIT paketi için dağıtıcı bildirimi
+
+block 0.1.6       Steven Sheldon    https://github.com/SSheldon/rust-block/tree/47178790cfc9d4a8b092051d8b413b78bd31254a
+dispatch 0.2.0    Steven Sheldon    https://github.com/SSheldon/rust-dispatch/tree/82d6c7a5b75dc0c71c3f46f87bb6c16a476f7748
+malloc_buf 0.0.6  Steven Sheldon    https://github.com/SSheldon/malloc_buf/tree/230861bf873ec72a644ae5a1b39fdf0b3a1ce654
+
+Each release declares MIT and names the author above in Cargo.toml.
+The complete permission and warranty terms accompany this attribution
+in MIT.txt. Keep those terms, the original manifests and any upstream
+notices. The published sources contain no separate copyright line.
+The author credit comes from the manifest. No holder or date has been
+inferred. The separate malloc_buf.txt is a later upstream notice.
+
+Her üç sürümün Cargo.toml dosyası yukarıdaki yazarı ve MIT lisansını
+belirtir. Tam izin ve garanti koşullarını içeren MIT.txt dosyasını,
+özgün bildirimleri ve paket tanımlarını koruyun. Bu sürümlerde ayrıca
+bir telif satırı yoktur. Yazar kaydından hak sahibi veya tarih çıkarımı
+yapılmadı. malloc_buf.txt sonraki bir sürümün bildirimidir.

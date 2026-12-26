@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.tsv text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+LICENSE text eol=lf
+LICENSES/third-party/texts/*.txt -text
+*.png binary
+*.ico binary
+*.icns binary
+*.heic binary
+*.heif binary

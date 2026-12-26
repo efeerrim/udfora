@@ -1,0 +1,18 @@
+Iced-Icons.ttf in iced_graphics 0.14.0
+SHA-256 2289860dbd2201295bf451deb155561abf4b1fb06899d6f1f81eb294bfebb7ec
+
+Copyright (C) 2020 by original authors @ fontello.com
+Copyright (C) 2016 by Dave Gandy
+Copyright 2019 Héctor Ramón, Iced contributors
+
+This bundled font is distributed under the SIL Open Font License, version
+1.1. The accompanying OFL-1.1.txt applies to the font as a whole, including
+the subset of Font Awesome icons. The Iced mark is included under the
+sublicensing permission in the Iced MIT grant, retained in iced.txt.
+Keep the Fontello and original artist credits with the font. No endorsement
+or trademark license is implied. Udfora has not changed the font file.
+
+Türkçe bilgi
+Bu yazı tipi SIL Open Font License 1.1 koşullarıyla birlikte sunulur.
+Fontello, Dave Gandy ve Iced bildirimleriyle OFL-1.1.txt ve iced.txt
+metinlerini birlikte saklayın. Yazı tipi Udfora tarafından değiştirilmedi.

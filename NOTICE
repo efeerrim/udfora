@@ -1,0 +1,19 @@
+Udfora
+Copyright © 2026 Efe
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Udfora is free software. You can redistribute it and/or modify it under
+the GNU General Public License as published by the Free Software Foundation,
+either version 3 of the License, or (at your option) any later version.
+It comes without any warranty, including merchantability or fitness for a
+particular purpose. See LICENSE for the complete terms.
+
+2026-12-26. Phase 04 changes Udfora's own licensing, conversion, interface,
+tests and packaging. Earlier copies distributed under Apache-2.0 retain
+their license. The previous text is in LICENSES/Apache-2.0.txt.
+
+Third-party material keeps its own terms. See THIRD-PARTY-NOTICES.md,
+LICENSES/ and the dependency notices provided with binary packages.
+Turkish annotations include Unicode CLDR data, © Unicode, Inc.
+Udfora is independent of UYAP and the Ministry of Justice.

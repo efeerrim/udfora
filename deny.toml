@@ -1,0 +1,41 @@
+[advisories]
+version = 2
+ignore = []
+
+[licenses]
+version = 2
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "CC0-1.0",
+]
+confidence-threshold = 0.8
+# Only our workspace is approved here. Third-party copyleft dependencies
+# require review of the exact version, contents and distribution method.
+exceptions = [
+    { crate = "udfora-core", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-document", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-udf", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-render", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-validate", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-convert", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-platform", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-cli", allow = ["GPL-3.0-or-later"] },
+    { crate = "udfora-desktop", allow = ["GPL-3.0-or-later"] },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
