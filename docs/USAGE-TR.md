@@ -10,12 +10,12 @@
 - **ARM64** seçeneğini yalnız sisteminizde ARM64 veya `aarch64` yazıyorsa kullanın. 32 bit sistemler için paket yoktur.
 
 > [!IMPORTANT]
-> v0.1.0-beta.1 paketleri **imzasızdır**. Bilgisayarınız veya kurumunuz kurulumu engellerse durun. Güvenlik ayarlarını değiştirmeyin. [SHA-256 özeti](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) dosyadaki değişikliği saptamaya yarar, yayımlayan kişinin kimliğini doğrulamaz. Windows sürümleri ve Linux ARM64 için [test kapsamına](#deneme-kapsamı) bakın.
+> v0.1.0-beta.2 paketleri **imzasızdır**. Bilgisayarınız veya kurumunuz kurulumu engellerse durun. Güvenlik ayarlarını değiştirmeyin. [SHA-256 özeti](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) dosyadaki değişikliği saptamaya yarar, yayımlayan kişinin kimliğini doğrulamaz. Windows sürümleri ve Linux ARM64 için [test kapsamına](#deneme-kapsamı) bakın.
 
 ## Windows 10 ve 11
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-setup-unsigned.exe"><img src="brand/win-tr.svg" width="336" alt="Windows için İndir · x64 · EXE"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-setup-unsigned.exe">ARM64 için indir · EXE</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-setup-unsigned.exe"><img src="brand/win-tr.svg" width="336" alt="Windows için İndir · x64 · EXE"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-setup-unsigned.exe">ARM64 için indir · EXE</a></small>
 
 <kbd>İndirilenler</kbd> → <kbd>setup-unsigned.exe</kbd> → <kbd>Başlat</kbd> → <kbd>Udfora</kbd>
 
@@ -23,17 +23,17 @@
 2. **Dosya Gezgini sağ tıklama komutları** seçili kalsın. Kurumunuz buna izin vermiyorsa seçimi kaldırın ve Udfora penceresini kullanın.
 3. Örnek dosyaya sağ tıklayın. Windows 11’de önce **Daha fazla seçenek göster**’i açın. **UDF'ye dönüştür** komutunu seçin.
 
-Kurulum yapmadan denemek için [taşınabilir x64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-portable-unsigned.zip) veya [ARM64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-portable-unsigned.zip) indirin. **Tümünü ayıkla** ile boş bir klasöre çıkarıp `udfora-desktop.exe` dosyasını açın. Taşımadan önce eklediğiniz sağ tık komutlarını kaldırın. [Güncelleme ve kaldırma](../packaging/windows/README.md#türkçe)
+Kurulum yapmadan denemek için [taşınabilir x64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-portable-unsigned.zip) veya [ARM64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-portable-unsigned.zip) indirin. **Tümünü ayıkla** ile boş bir klasöre çıkarıp `udfora-desktop.exe` dosyasını açın. Taşımadan önce eklediğiniz sağ tık komutlarını kaldırın. [Güncelleme ve kaldırma](../packaging/windows/README.md#türkçe)
 
 ## Pardus 25
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="brand/pardus-tr.svg" width="336" alt="Pardus için İndir · x64 · DEB"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb">ARM64 için indir · DEB</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="brand/pardus-tr.svg" width="336" alt="Pardus için İndir · x64 · DEB"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">ARM64 için indir · DEB</a></small>
 
 <kbd>İndirilenler</kbd> → <kbd>.deb</kbd> → <kbd>Pardus Paket Kurucu</kbd> → <kbd>Yükle</kbd>
 
 1. İndirdiğiniz DEB dosyasına çift tıklayın. Arşiv yöneticisi açılırsa dosyaya sağ tıklayıp **Birlikte Aç → Pardus Paket Kurucu** yolunu izleyin.
-2. Paket adı **udfora** ve sürüm **0.1.0~beta.1** ise **Yükle**’ye tıklayın. Yalnız sistemin izin verdiği kuruluma devam edin.
+2. Paket adı **udfora** ve sürüm **0.1.0~beta.2** ise **Yükle**’ye tıklayın. Yalnız sistemin izin verdiği kuruluma devam edin.
 
    ![Pardus Paket Kurucu’da udfora paketi ve soldaki Yükle düğmesi](images/pardus-install-tr.png)
 
@@ -61,8 +61,8 @@ Kurulum yapmadan denemek için [taşınabilir x64 ZIP](https://github.com/efeerr
 
 ## Ubuntu, Debian ve Linux Mint
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="brand/deb-tr.svg" width="336" alt="Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb">ARM64 için indir · DEB</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="brand/deb-tr.svg" width="336" alt="Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">ARM64 için indir · DEB</a></small>
 
 <kbd>İndirilenler</kbd> → <kbd>.deb</kbd> → <kbd>Yazılım yöneticisi</kbd> → <kbd>Kur</kbd>
 
@@ -70,8 +70,8 @@ Kurulum yapmadan denemek için [taşınabilir x64 ZIP](https://github.com/efeerr
 
 ## Fedora
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-x86_64.rpm"><img src="brand/rpm-tr.svg" width="336" alt="Fedora için İndir · x64 · RPM"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-aarch64.rpm">ARM64 için indir · RPM</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-x86_64.rpm"><img src="brand/rpm-tr.svg" width="336" alt="Fedora için İndir · x64 · RPM"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-aarch64.rpm">ARM64 için indir · RPM</a></small>
 
 <kbd>İndirilenler</kbd> → <kbd>.rpm</kbd> → <kbd>Discover veya Yazılımlar</kbd> → <kbd>Kur</kbd>
 
@@ -79,8 +79,8 @@ RPM dosyasını çift tıklayarak sistemin yazılım yöneticisinde açın. İmz
 
 ## Diğer Linux dağıtımları
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.tar.gz"><img src="brand/linux-tr.svg" width="336" alt="Diğer Linux Dağıtımları · x64 · tar.gz"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.tar.gz">ARM64 için indir · tar.gz</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.tar.gz"><img src="brand/linux-tr.svg" width="336" alt="Diğer Linux Dağıtımları · x64 · tar.gz"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.tar.gz">ARM64 için indir · tar.gz</a></small>
 
 <kbd>.tar.gz</kbd> → <kbd>Buraya çıkar</kbd> → <kbd>install.sh</kbd> → <kbd>Program olarak çalıştır</kbd>
 
@@ -139,5 +139,5 @@ macOS'ta Ctrl yerine Command kullanın. Udfora imzasız UDF üretir. İmza işle
 
 ## Deneme kapsamı
 
-- Yalıtılmış bir **Pardus 25.2 x64** ortamında mevcut DEB kuruldu ve kaldırıldı. Paket Kurucu dosyayı açtı. Kurulum APT ile yapıldı. Udfora penceresi, Xfce ve GNOME’da sağ tıkla dönüşüm aynı örnek Word belgesinden aynı UDF’yi üretti. Bu deneme fiziksel cihazı, Wayland’ı veya ARM64’ü kapsamıyor. [Teknik kayıt](LINUX.md#pardus-252)
-- **Windows x64, Windows ARM64 ve Linux ARM64** için [otomatik testler](https://github.com/efeerrim/udfora/actions/runs/52000262990) geçti. Kurulumu ve dosya yöneticisini gerçek cihazlarda ayrıca doğrulamak gerekiyor. [Diğer Linux denemeleri](LINUX.md#targeted-phase-05-checks)
+- **Pardus 25.2 x64** için ikinci betanın DEB dosyasını yalıtılmış bir ortamda Paket Kurucu ile açtık. APT bağımlılık denetimi geçti. Paket içindeki masaüstü uygulaması ve komut satırı aynı örnek metinden birebir aynı UDF’yi üretti. Grafik kurulumun yetkilendirme adımını, fiziksel cihazı, Wayland’ı ve ARM64’ü bu denemeye dahil etmedik. [İlk betada yapılan sağ tık denemeleri](LINUX.md#pardus-252)
+- **Windows x64, Windows ARM64 ve Linux ARM64** için [otomatik test sonuçlarını](https://github.com/efeerrim/udfora/actions/workflows/ci.yml) inceleyebilirsiniz. Kurulumu ve dosya yöneticisini gerçek cihazlarda ayrıca doğrulamak gerekiyor. [Diğer Linux denemeleri](LINUX.md#targeted-phase-05-checks)

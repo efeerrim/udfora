@@ -2,7 +2,7 @@
 
 [Başlangıç](../README.md) · [English overview](../README.en.md) · [Architecture](ARCHITECTURE.md) · [Testing](TESTING.md)
 
-The native Iced app, file-manager commands and command-line interface use the same Rust engine. For the published beta, use the [corresponding Linux and Windows source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) and [offline build instructions](DISTRIBUTION.md#offline-reconstruction). The default branch also contains subsequent documentation and artwork changes.
+The native Iced app, file-manager commands and command-line interface use the same Rust engine. For the published beta, use the [corresponding Linux and Windows source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-windows-source.tar.gz) and [offline build instructions](DISTRIBUTION.md#offline-reconstruction).
 
 ## Conversion and limitations
 
@@ -56,7 +56,7 @@ A collision leaves the existing file intact. The optional CLI flag `--force` rep
 
 ## Project artwork and screenshots
 
-The [SVG mark](../packaging/assets/udfora.svg) is the source for the [512 px desktop icon](../packaging/assets/udfora.png), [Windows icon](../packaging/assets/udfora.ico) and [Mac icon](../packaging/assets/udfora.icns). Render each size from the vector. The shipped beta predates these artwork changes.
+The [SVG mark](../packaging/assets/udfora.svg) is the source for the [512 px desktop icon](../packaging/assets/udfora.png), [Windows icon](../packaging/assets/udfora.ico) and [Mac icon](../packaging/assets/udfora.icns). Render each size from the vector. The second beta ships the red mark. The dark banner uses lighter reds for contrast. Keep both paths unchanged across variants.
 
 The [light](brand/banner-light.svg) and [dark](brand/banner-dark.svg) banners use outlined lettering. The [social preview](brand/social-preview.svg) uses Inter with a sans-serif fallback. Render the [1280 × 640 PNG](brand/social-preview.png) with `rsvg-convert docs/brand/social-preview.svg -o docs/brand/social-preview.png` from the repository root with Inter installed.
 

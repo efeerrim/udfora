@@ -12,20 +12,22 @@ Udfora helps Turkish legal and medical professionals prepare sensitive documents
 
 ## Palette and reading conditions
 
+The [Udfora mark](../packaging/assets/udfora.svg) uses crimson `#DC1738` and burgundy `#94152F`. Controls use a deeper red on warm white and a lighter red on charcoal. Keep status text and icons distinct from the main action.
+
 | Role | Light | Dark |
 |---|---|---|
-| Canvas | `#F7F6F2` | `#121417` |
-| Surface | `#FFFFFF` | `#1A1D22` |
-| Well | `#EFEDE7` | `#22262D` |
-| Divider | `#D6D2C8` | `#343A44` |
-| Interactive outline | `#736E63` | `#7B8595` |
-| Text | `#17191C` | `#F3F2EE` |
-| Secondary text | `#4C515A` | `#B4B9C2` |
-| Accent | `#1E4E79` | `#5B9BD5` |
-| Text on accent | `#FFFFFF` | `#121417` |
-| Success | `#166534` | `#4ADE80` |
-| Warning | `#854D0E` | `#FACC15` |
-| Error | `#991B1B` | `#F87171` |
+| Canvas | `#FBF8F3` | `#191819` |
+| Surface | `#FFFDFA` | `#1F1D1F` |
+| Well | `#F5F0E9` | `#292628` |
+| Divider | `#E2D9D3` | `#473E40` |
+| Interactive outline | `#806E70` | `#AA9997` |
+| Text | `#252326` | `#FCF7F0` |
+| Secondary text | `#584F51` | `#C9BFBC` |
+| Accent | `#BA1032` | `#FF7E8C` |
+| Text on accent | `#FFFFFF` | `#221619` |
+| Success | `#166145` | `#98D7BE` |
+| Warning | `#81450A` | `#FFCB78` |
+| Error | `#972D12` | `#FFA078` |
 
 The [theme tests](../crates/udfora-desktop/src/theme.rs) check a minimum contrast ratio of 4.5 to 1 for the text colors on the three surfaces, and 3 to 1 for interactive outlines. Pair every status color with words. Leave page backgrounds and content colors independent of window theme. The System preference reads Iced's initial system mode and subscribes to changes. On desktops without a theme signal the application starts in light mode. Light and Dark override the signal.
 

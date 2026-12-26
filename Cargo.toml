@@ -13,7 +13,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 edition = "2024"
 rust-version = "1.92"
 license = "GPL-3.0-or-later"
@@ -26,13 +26,13 @@ all = { level = "warn", priority = -1 }
 dbg_macro = "deny"
 
 [workspace.dependencies]
-udfora-core = { version = "=0.1.0-beta.1", path = "crates/udfora-core" }
-udfora-document = { version = "=0.1.0-beta.1", path = "crates/udfora-document" }
-udfora-udf = { version = "=0.1.0-beta.1", path = "crates/udfora-udf" }
-udfora-render = { version = "=0.1.0-beta.1", path = "crates/udfora-render" }
-udfora-validate = { version = "=0.1.0-beta.1", path = "crates/udfora-validate" }
-udfora-convert = { version = "=0.1.0-beta.1", path = "crates/udfora-convert", default-features = false }
-udfora-platform = { version = "=0.1.0-beta.1", path = "crates/udfora-platform", default-features = false }
+udfora-core = { version = "=0.1.0-beta.2", path = "crates/udfora-core" }
+udfora-document = { version = "=0.1.0-beta.2", path = "crates/udfora-document" }
+udfora-udf = { version = "=0.1.0-beta.2", path = "crates/udfora-udf" }
+udfora-render = { version = "=0.1.0-beta.2", path = "crates/udfora-render" }
+udfora-validate = { version = "=0.1.0-beta.2", path = "crates/udfora-validate" }
+udfora-convert = { version = "=0.1.0-beta.2", path = "crates/udfora-convert", default-features = false }
+udfora-platform = { version = "=0.1.0-beta.2", path = "crates/udfora-platform", default-features = false }
 
 base64 = "0.23"
 cfb = "0.17"

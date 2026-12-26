@@ -1,29 +1,29 @@
 # Distribution · Dağıtım
 
-[Udfora v0.1.0-beta.1](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) covers Linux and Windows. All packages are **unsigned**. See the [installation instructions](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/INSTALL.txt), [beta notes](RELEASE-NOTES.md), [earlier device results](PHASE-05.md), [licensing record](LICENSING.md) and [line-by-line review](../LICENSES/third-party/ASSESSMENT.tsv).
+[Udfora v0.1.0-beta.2](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.2) covers Linux and Windows. All packages are **unsigned**. See the [installation instructions](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/INSTALL.txt), [beta notes](RELEASE-NOTES.md), [earlier device results](PHASE-05.md), [licensing record](LICENSING.md) and [line-by-line review](../LICENSES/third-party/ASSESSMENT.tsv).
 
-## Checking the first public beta
+## Checking the public beta
 
-1. Download [SHA256SUMS](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) and the desired files from the same release. Compare each file's SHA-256 with its row. The listed hashes cover the uploaded assets, excluding the checksum file itself.
-2. Use [the Linux and Windows source archive](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) for offline reconstruction. It contains the exact project files, build scripts and a scoped Cargo registry. GitHub's automatic source snapshots contain only project files. Both omit the Apple dependency sources under review. The macOS project code remains available for development.
-3. For the package checks below, start from [the tagged tree](https://github.com/efeerrim/udfora/tree/64a1fdc9c5ef45a6c93cdfe4ab39d7fcf450eef4) and use the original staging names. The tag preserves the build inputs, including the preparation notes that predate publication. For current installation instructions and CI tests use `main`. Its CLI collision test compares native paths. The original beta test compares strings with a fixed slash, so it reports a mismatch for equivalent Windows paths. The correction affects only the test and leaves the shipped CLI code unchanged.
+1. Download [SHA256SUMS](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) and the desired files from the same release. Compare each file's SHA-256 with its row. The listed hashes cover the uploaded assets, excluding the checksum file itself.
+2. Use [the Linux and Windows source archive](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-windows-source.tar.gz) for offline reconstruction. It contains the exact project files, build scripts and a scoped Cargo registry. GitHub's automatic source snapshots contain only project files. Both omit the Apple dependency sources under review. The macOS project code remains available for development.
+3. Start from the [tagged tree](https://github.com/efeerrim/udfora/tree/v0.1.0-beta.2) and use the original staging names below. The [first public beta](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) retains its own binaries, sources and checksums.
 
 Only the following four asset names changed for GitHub. The bytes, package identities and native version fields are unchanged.
 
 | Release asset | Original staging path |
 | --- | --- |
-| `udfora-0.1.0-beta.1-linux-aarch64.rpm` | `linux-arm64/udfora-0.1.0~beta.1-1.aarch64.rpm` |
-| `udfora-0.1.0-beta.1-linux-arm64.deb` | `linux-arm64/udfora_0.1.0~beta.1_arm64.deb` |
-| `udfora-0.1.0-beta.1-linux-x86_64.rpm` | `linux-x64/udfora-0.1.0~beta.1-1.x86_64.rpm` |
-| `udfora-0.1.0-beta.1-linux-amd64.deb` | `linux-x64/udfora_0.1.0~beta.1_amd64.deb` |
+| `udfora-0.1.0-beta.2-linux-aarch64.rpm` | `linux-arm64/udfora-0.1.0~beta.2-1.aarch64.rpm` |
+| `udfora-0.1.0-beta.2-linux-arm64.deb` | `linux-arm64/udfora_0.1.0~beta.2_arm64.deb` |
+| `udfora-0.1.0-beta.2-linux-x86_64.rpm` | `linux-x64/udfora-0.1.0~beta.2-1.x86_64.rpm` |
+| `udfora-0.1.0-beta.2-linux-amd64.deb` | `linux-x64/udfora_0.1.0~beta.2_amd64.deb` |
 
 ## 1. Freeze the inputs
 
 Use a reviewed source tree and a private staging directory outside it. Never archive a working directory wholesale. Record the workspace version, exact source manifests, Cargo.lock, target triples, OS and SDK versions, Rust and linker versions, Rust features, packaging tools and their licenses. Make any version change in the workspace and the Windows application manifest together. Do not put keys, credentials, test logs or material from the local evidence archive in the tree. Review the allowlist even for new files with permitted extensions.
 
-The beta uses version 0.1.0-beta.1, Rust and Cargo 1.100.1, the release profile and `--no-default-features`. The two Windows payloads used GNU x64 and GNU LLVM ARM64, MinGW resources, timestamp-free linking and NSIS 3.09. The normal Windows build scripts use MSVC. Changes of compiler, ABI, SDK or archiver require fresh measurements. A universal Mac image requires both Darwin target libraries and Apple tools. The Linux RPM and DEB require suitable native package tools. Use the [CI prerequisites](../.github/workflows/ci.yml) and [three test tiers](TESTING.md). Manual packaging jobs depend on the CI gates and run only when dispatched. No remote run is implied.
+The beta uses version 0.1.0-beta.2, Rust and Cargo 1.100.1, the release profile and `--no-default-features`. The two Windows payloads used GNU x64 and GNU LLVM ARM64, MinGW resources, timestamp-free linking and NSIS 3.09. The normal Windows build scripts use MSVC. Changes of compiler, ABI, SDK or archiver require fresh measurements. A universal Mac image requires both Darwin target libraries and Apple tools. The Linux RPM and DEB require suitable native package tools. Use the [CI prerequisites](../.github/workflows/ci.yml) and [three test tiers](TESTING.md). Manual packaging jobs depend on the CI gates and run only when dispatched. No remote run is implied.
 
-Use [the version helper](../scripts/package-version.sh) for package names. Debian and RPM use `0.1.0~beta.1` so they can be upgraded to 0.1.0. Windows uses `0.1.0.1` in numeric fields. The Mac marketing version is `0.1.0`, bundle build `1`. Every CLI and distribution label retains the full Cargo version. Do not mix the older private 0.1.0 packages with this set.
+Use [the version helper](../scripts/package-version.sh) for package names. Debian and RPM use `0.1.0~beta.2` so they can be upgraded to 0.1.0. Windows uses `0.1.0.2` in numeric fields. The Mac marketing version is `0.1.0`, bundle build `2`. Every CLI and distribution label retains the full Cargo version. Do not mix the older private 0.1.0 packages with this set.
 
 ## 2. Assemble matching source
 
@@ -55,8 +55,8 @@ Check the archive against the trusted receipt before extraction. No Cargo fetch 
 
 ```bash
 cd "$stage"
-tar -xzf limited/source/udfora-0.1.0-beta.1-linux-windows-source.tar.gz
-cd udfora-0.1.0-beta.1-source
+tar -xzf limited/source/udfora-0.1.0-beta.2-linux-windows-source.tar.gz
+cd udfora-0.1.0-beta.2-source
 sha256sum --check --quiet PROJECT-SHA256SUMS
 export CARGO_HOME="$stage/empty-cargo" CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=3
 scripts/package-rust.sh build --frozen --release --no-default-features -p udfora-cli -p udfora-desktop
@@ -121,4 +121,4 @@ The [verifier](../scripts/verify-dist.sh) compares expected paths, package diges
 
 ## Türkçe özet
 
-İlk beta için [Linux ve Windows kaynak arşivini](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) kullanın. GitHub'ın otomatik arşivlerinde çevrimdışı derleme için gereken bağımlılıklar yoktur. Etiket, paketlerin derlendiği kaynakları ve o tarihteki hazırlık notlarını korur. Güncel indirme bilgileri ve testler için `main` dalına bakın. Etiketteki CLI testinde sabit eğik çizgi nedeniyle Windows yolları eşdeğer olsalar bile karşılaştırma başarısız olur. `main` dalındaki düzeltme yalnız testteki karşılaştırmayı değiştirir. Tüm paketleri aynı kaynak listesinden üretin. Linux ve Windows için `--linux-windows` ile hazırlanan arşivi ve paketleri birlikte doğrulayın. Özgün bildirimleri koruyun. Aynı kaynağa indirme sırasında ek ücret olmadan erişim sağlayın. Apple kaynak hakları incelenene kadar tüm hedeflerin kaynak arşivini ve DMG'yi paylaşmayın. Özetler yayıncı kimliğini doğrulamaz. İş akışı yayın yapmaz.
+İkinci beta için [Linux ve Windows kaynak arşivini](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-windows-source.tar.gz) kullanın. GitHub'ın otomatik arşivlerinde çevrimdışı derleme için gereken bağımlılıklar yoktur. Paketlerle birlikte v0.1.0-beta.2 etiketini kullanın. Tüm paketleri aynı kaynak listesinden üretin. Linux ve Windows için `--linux-windows` ile hazırlanan arşivi ve paketleri birlikte doğrulayın. Özgün bildirimleri koruyun. Aynı kaynağa indirme sırasında ek ücret olmadan erişim sağlayın. Apple kaynak hakları incelenene kadar tüm hedeflerin kaynak arşivini ve DMG'yi paylaşmayın. Özetler yayıncı kimliğini doğrulamaz. İş akışı yayın yapmaz.

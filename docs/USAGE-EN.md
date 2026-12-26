@@ -10,12 +10,12 @@ Check **Settings → System → About → System type** on Windows or **System I
 - Choose **ARM64** only if you see ARM64 or `aarch64` in your system information. There are no 32-bit packages.
 
 > [!IMPORTANT]
-> The v0.1.0-beta.1 packages are **unsigned**. Stop if your computer or organization blocks installation. Leave security controls in place. A [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) can detect a changed file but cannot authenticate its publisher. See [test coverage](#test-coverage) for Windows and Linux ARM64.
+> The v0.1.0-beta.2 packages are **unsigned**. Stop if your computer or organization blocks installation. Leave security controls in place. A [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) can detect a changed file but cannot authenticate its publisher. See [test coverage](#test-coverage) for Windows and Linux ARM64.
 
 ## Windows 10 and 11
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-setup-unsigned.exe"><img src="brand/win-en.svg" width="336" alt="Download for Windows · x64 · EXE"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-setup-unsigned.exe">Download for ARM64 · EXE</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-setup-unsigned.exe"><img src="brand/win-en.svg" width="336" alt="Download for Windows · x64 · EXE"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-setup-unsigned.exe">Download for ARM64 · EXE</a></small>
 
 <kbd>Downloads</kbd> → <kbd>setup-unsigned.exe</kbd> → <kbd>Start</kbd> → <kbd>Udfora</kbd>
 
@@ -23,17 +23,17 @@ Check **Settings → System → About → System type** on Windows or **System I
 2. Keep **Explorer right-click commands** selected. If your organization disallows them, clear that option and use the desktop app.
 3. Right-click a sample file. On Windows 11 choose **Show more options** first. Select **Convert to UDF**.
 
-For portable use, download the [x64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-portable-unsigned.zip) or [ARM64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-portable-unsigned.zip). Select **Extract All** into an empty folder and open `udfora-desktop.exe`. Remove any context menu actions you installed before moving the folder. [Updates and removal](../packaging/windows/README.md#english)
+For portable use, download the [x64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-portable-unsigned.zip) or [ARM64 ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-portable-unsigned.zip). Select **Extract All** into an empty folder and open `udfora-desktop.exe`. Remove any context menu actions you installed before moving the folder. [Updates and removal](../packaging/windows/README.md#english)
 
 ## Pardus 25
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="brand/pardus-en.svg" width="336" alt="Download for Pardus · x64 · DEB"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb">Download for ARM64 · DEB</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="brand/pardus-en.svg" width="336" alt="Download for Pardus · x64 · DEB"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">Download for ARM64 · DEB</a></small>
 
 <kbd>Downloads</kbd> → <kbd>.deb</kbd> → <kbd>Pardus Package Installer</kbd> → <kbd>Install</kbd>
 
 1. Double-click the DEB. If it opens in an archive manager, right-click and choose **Open With → Pardus Package Installer**.
-2. Check for **udfora** and version **0.1.0~beta.1**. Select **Install** if your system permits it.
+2. Check for **udfora** and version **0.1.0~beta.2**. Select **Install** if your system permits it.
 
    ![Pardus Package Installer with the Install button below the Udfora version](images/pardus-install-en.png)
 
@@ -50,8 +50,8 @@ For portable use, download the [x64 ZIP](https://github.com/efeerrim/udfora/rele
 
 ## Ubuntu, Debian and Linux Mint
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="brand/deb-en.svg" width="336" alt="Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb">Download for ARM64 · DEB</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="brand/deb-en.svg" width="336" alt="Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">Download for ARM64 · DEB</a></small>
 
 <kbd>Downloads</kbd> → <kbd>.deb</kbd> → <kbd>Software manager</kbd> → <kbd>Install</kbd>
 
@@ -59,8 +59,8 @@ Double-click the DEB. If needed, use **Open With** to select your package instal
 
 ## Fedora
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-x86_64.rpm"><img src="brand/rpm-en.svg" width="336" alt="Download for Fedora · x64 · RPM"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-aarch64.rpm">Download for ARM64 · RPM</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-x86_64.rpm"><img src="brand/rpm-en.svg" width="336" alt="Download for Fedora · x64 · RPM"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-aarch64.rpm">Download for ARM64 · RPM</a></small>
 
 <kbd>Downloads</kbd> → <kbd>.rpm</kbd> → <kbd>Discover or Software</kbd> → <kbd>Install</kbd>
 
@@ -68,8 +68,8 @@ Double-click the RPM to open the software manager. Stop if it refuses unsigned p
 
 ## Other Linux distributions
 
-<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.tar.gz"><img src="brand/linux-en.svg" width="336" alt="Other Linux Distributions · x64 · tar.gz"></a><br>
-<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.tar.gz">Download for ARM64 · tar.gz</a></small>
+<a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.tar.gz"><img src="brand/linux-en.svg" width="336" alt="Other Linux Distributions · x64 · tar.gz"></a><br>
+<small><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.tar.gz">Download for ARM64 · tar.gz</a></small>
 
 <kbd>.tar.gz</kbd> → <kbd>Extract Here</kbd> → <kbd>install.sh</kbd> → <kbd>Run as a Program</kbd>
 
@@ -128,5 +128,5 @@ Use Command on macOS. Udfora creates unsigned files. Follow [the separate offici
 
 ## Test coverage
 
-- **Pardus 25.2 x64** was tested in an isolated user environment. The graphical installer opened the DEB. APT installed and removed the package. The app window and both Xfce and GNOME actions produced identical UDF files from a sample Word document. This test did not cover physical hardware, Wayland or ARM64. [Technical record](LINUX.md#pardus-252)
-- **Windows x64, Windows ARM64 and Linux ARM64** [passed automated tests](https://github.com/efeerrim/udfora/actions/runs/52000262990). Physical device checks are still needed for installation and file-manager commands. [Other Linux tests](LINUX.md#targeted-phase-05-checks)
+- **Pardus 25.2 x64** opened the second beta’s DEB in Package Installer in an isolated environment. APT resolved its dependencies. The desktop app and CLI extracted from that package produced identical UDF files from a sample text. We did not test graphical authorization, physical hardware, Wayland or ARM64 in this environment. [Context menu tests from the first beta](LINUX.md#pardus-252)
+- **Windows x64, Windows ARM64 and Linux ARM64** · [Automated checks](https://github.com/efeerrim/udfora/actions/workflows/ci.yml). Physical device checks are still needed for installation and file-manager commands. [Other Linux tests](LINUX.md#targeted-phase-05-checks)

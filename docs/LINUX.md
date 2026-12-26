@@ -2,7 +2,7 @@
 
 ## Türkçe
 
-[Beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) imzasızdır. ARM64 otomatik testleri geçti. ARM64 kurulumu ve sağ tık menüsü henüz fiziksel cihazda doğrulanmadı. [Pardus 25 kurulumu](USAGE-TR.md#pardus-25) için aynı DEB paketini kullanın. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
+[Beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.2) imzasızdır. ARM64 kurulumu ve sağ tık menüsü henüz fiziksel cihazda doğrulanmadı. [Pardus 25 kurulumu](USAGE-TR.md#pardus-25) için aynı DEB paketini kullanın. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
 
 ### Kullanıcı kurulumu
 
@@ -37,7 +37,7 @@ Kaldırma işlemi Udfora komutlarını siler. Dosya yöneticisinin izlediği ort
 
 ## English
 
-The [beta packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) are unsigned. ARM64 passed automated tests. Its installer and menu still need physical device checks. [Pardus 25](USAGE-EN.md#pardus-25) uses the same DEB. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
+The [beta packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.2) are unsigned. The ARM64 installer and menu still need physical device checks. [Pardus 25](USAGE-EN.md#pardus-25) uses the same DEB. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
 
 ### Per-user installation
 
@@ -83,7 +83,7 @@ packaging/linux/test-deb.sh /tmp/udfora-linux-build
 
 ### Pardus 25.2
 
-The existing [amd64 DEB](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb) has SHA-256 `6f2fd247daded50e77f51d03f0956b4b444d8df35026ea318718a74df6a8794c`. The [Pardus 25 series](https://pardus.org.tr/surumler/) uses the same package as Debian. This is a local compatibility check, with no endorsement from Pardus.
+The [current amd64 DEB](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb) uses the same package dependencies as beta 1. The following test record covers **v0.1.0-beta.1**. Its [amd64 DEB](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb) has SHA-256 `6f2fd247daded50e77f51d03f0956b4b444d8df35026ea318718a74df6a8794c`. The [Pardus 25 series](https://pardus.org.tr/surumler/) uses the same package as Debian. This is a local compatibility check, with no endorsement from Pardus.
 
 - Isolated x86-64 userspace from the signed Pardus indices for [yirmibes](https://depo.pardus.org.tr/pardus/dists/yirmibes/InRelease) and [yirmibes-deb](https://depo.pardus.org.tr/pardus/dists/yirmibes-deb/InRelease), with base-files 13.8+pardus25.2.2, libc6 2.41, X11 on a virtual display and an isolated session bus. The kernel came from the Linux host. File ownership was simulated during package management. No network was available during conversion.
 - APT installed the DEB and resolved dependencies. Package audit, dependency and integrity checks succeeded. [Pardus Package Installer](https://apps.pardus.org.tr/app/pardus-package-installer) 0.7.1 displayed the package and version. The graphical authorization step was not exercised.

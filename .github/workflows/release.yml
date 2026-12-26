@@ -7,7 +7,7 @@ on:
         description: Expected version including the v prefix
         required: true
         type: string
-        default: v0.1.0-beta.1
+        default: v0.1.0-beta.2
       scope:
         description: Matching source to review
         required: true

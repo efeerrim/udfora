@@ -6,7 +6,7 @@ Report a security problem through [GitHub’s private reporting form](https://gi
 
 Include the version or package hash, operating system, conversion mode, which check failed, and the smallest **synthetic** input that illustrates the unexpected behavior. Explain whether a file was written or opened. Omit real documents, patient data, legal details, full paths, XML dumps, PINs, certificates, keys and credentials. Default issue templates are for ordinary problems only.
 
-## Scope of v0.1.0-beta.1
+## Scope of v0.1.0-beta.2
 
 - Keep packages, matching source and checksums from the same verified origin. A checksum detects changes and cannot authenticate the publisher. Respect OS warnings, Gatekeeper, SmartScreen and local policy. Stop if your administrator blocks the package.
 - There is no public stable release or support commitment yet. Test changes on synthetic files first. Keep the operating system, official editor, fonts and optional LibreOffice installation current.

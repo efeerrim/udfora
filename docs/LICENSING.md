@@ -1,6 +1,8 @@
 # Licensing and distribution
 
-Udfora's own source code and designs use **GPL-3.0-or-later**. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE). This is an engineering record for maintainers. The [beta downloads](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) cover Linux and Windows. The [matching source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) contains the project and the reviewed offline registry. macOS packages and the full vendor archive remain excluded.
+Udfora's own source code and designs use **GPL-3.0-or-later**. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE). This is an engineering record for maintainers. The [beta downloads](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.2) cover Linux and Windows. The [matching source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-windows-source.tar.gz) contains the project and the reviewed offline registry. macOS packages and the full vendor archive remain excluded.
+
+In v0.1.0-beta.2 only the nine workspace versions changed in the lockfile. The six target resolutions retain the same external packages, features and dependency edges. The [registry receipt](../LICENSES/third-party/linux-windows.tsv) pins the new lockfile and the unchanged registry digest.
 
 ## Authority and scope
 

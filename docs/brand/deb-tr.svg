@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="336" height="68" viewBox="0 0 336 68" role="img" aria-labelledby="name">
   <title id="name">Ubuntu / Debian / Linux Mint · İndir  ·  x64  ·  DEB</title>
-  <rect x="1" y="2" width="334" height="64" rx="13" fill="#0D213F" stroke="#344F74"/>
+  <rect x="1" y="2" width="334" height="64" rx="13" fill="#2B2226" stroke="#735860"/>
   <g font-family="Inter, Arial, sans-serif">
     <text x="19" y="30" fill="#FFF" font-size="17" font-weight="700" letter-spacing="-.3">Ubuntu / Debian / Linux Mint</text>
-    <text x="19" y="51" fill="#C7D9F1" font-size="14">İndir  ·  x64  ·  DEB</text>
+    <text x="19" y="51" fill="#E7D7D1" font-size="14">İndir  ·  x64  ·  DEB</text>
   </g>
-  <path d="M301 22v16m-7-7 7 7 7-7m-17 9v3q0 2 2 2h16q2 0 2-2v-3" fill="none" stroke="#25E3C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M301 22v16m-7-7 7 7 7-7m-17 9v3q0 2 2 2h16q2 0 2-2v-3" fill="none" stroke="#FF7E8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

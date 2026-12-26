@@ -4115,7 +4115,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "udfora-cli"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "clap",
  "ctrlc",
@@ -4134,7 +4134,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-convert"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "base64",
  "cfb",
@@ -4161,7 +4161,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-core"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "cfb",
  "serde",
@@ -4172,7 +4172,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-desktop"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "iced",
  "rfd",
@@ -4191,7 +4191,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-document"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "serde",
  "thiserror 2.0.24",
@@ -4200,7 +4200,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-platform"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "open",
  "roxmltree",
@@ -4214,7 +4214,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-render"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "hayro",
  "image",
@@ -4225,7 +4225,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-udf"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "base64",
  "encoding_rs",
@@ -4244,7 +4244,7 @@ dependencies = [
 
 [[package]]
 name = "udfora-validate"
-version = "0.1.0-beta.1"
+version = "0.1.0-beta.2"
 dependencies = [
  "roxmltree",
  "serde",

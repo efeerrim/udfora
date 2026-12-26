@@ -17,16 +17,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-setup-unsigned.exe"><img src="docs/brand/win-en.svg" width="336" alt="Download for Windows · x64 · EXE"></a><br>
-  <sub><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-setup-unsigned.exe">ARM64&nbsp;installer</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-portable-unsigned.zip">Portable&nbsp;x64</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-portable-unsigned.zip">Portable&nbsp;ARM64</a></sub>
+  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-setup-unsigned.exe"><img src="docs/brand/win-en.svg" width="336" alt="Download for Windows · x64 · EXE"></a><br>
+  <sub><a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-setup-unsigned.exe">ARM64&nbsp;installer</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-x86_64-portable-unsigned.zip">Portable&nbsp;x64</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/Udfora-0.1.0-beta.2-aarch64-portable-unsigned.zip">Portable&nbsp;ARM64</a></sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="docs/brand/pardus-en.svg" width="336" alt="Download for Pardus · x64 · DEB"></a>
-  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb"><img src="docs/brand/deb-en.svg" width="336" alt="Download for Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
-  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-x86_64.rpm"><img src="docs/brand/rpm-en.svg" width="336" alt="Download for Fedora · x64 · RPM"></a>
-  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.tar.gz"><img src="docs/brand/linux-en.svg" width="336" alt="Download for Other Linux Distributions · x64 · tar.gz"></a><br>
-  <sub>Linux ARM64 &nbsp; <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb">DEB&nbsp;(incl.&nbsp;Pardus)</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-aarch64.rpm">Fedora&nbsp;RPM</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.tar.gz">Other&nbsp;Linux</a></sub>
+  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="docs/brand/pardus-en.svg" width="336" alt="Download for Pardus · x64 · DEB"></a>
+  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.deb"><img src="docs/brand/deb-en.svg" width="336" alt="Download for Ubuntu / Debian / Linux Mint · x64 · DEB"></a><br>
+  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-x86_64.rpm"><img src="docs/brand/rpm-en.svg" width="336" alt="Download for Fedora · x64 · RPM"></a>
+  <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-amd64.tar.gz"><img src="docs/brand/linux-en.svg" width="336" alt="Download for Other Linux Distributions · x64 · tar.gz"></a><br>
+  <sub>Linux ARM64 &nbsp; <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.deb">DEB&nbsp;(incl.&nbsp;Pardus)</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-aarch64.rpm">Fedora&nbsp;RPM</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-arm64.tar.gz">Other&nbsp;Linux</a></sub>
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@
 </p>
 
 <p align="center">
-  <strong><a href="docs/USAGE-EN.md">Illustrated installation guide</a></strong> · <a href="https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS">Checksums (SHA-256)</a>
+  <a href="https://udfora.efeer.im/en/">Website</a> · <strong><a href="docs/USAGE-EN.md">Illustrated installation guide</a></strong> · <a href="https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.2">v0.1.0-beta.2</a> · <a href="https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS">Checksums (SHA-256)</a>
 </p>
 
 **Which download do I need?** The large **x64** buttons suit most Intel and AMD computers. If your system information says **ARM64** or **aarch64**, use the smaller ARM64 link. [Pardus 25](docs/USAGE-EN.md#pardus-25) uses the same DEB as Debian.
 
-**Packages are unsigned.** If your system blocks installation, keep its security settings in place. Windows x64 and ARM64 [passed automated tests](https://github.com/efeerrim/udfora/actions/runs/52000262990). Installation and right-click actions still need physical device checks on both Windows architectures and on Linux ARM64.
+**Packages are unsigned.** If your system blocks installation, keep its security settings in place. Installation and right-click actions still need physical device checks on both Windows architectures and on Linux ARM64.
 
 ## Right-click to convert to UDF
 
@@ -110,7 +110,7 @@ Stop before signing or submitting. Complex tables and full-page photos can shift
 <details>
 <summary><strong>Install from a Linux terminal</strong> · Optional</summary>
 
-Run just the block for your distribution in Bash **as a regular user**. It detects the architecture, downloads v0.1.0-beta.1 from GitHub and verifies the [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) before installing. Downloading requires internet access, `curl` and `sha256sum`. Packages are unsigned. Stop if your system requires a signature.
+Run just the block for your distribution in Bash **as a regular user**. It detects the architecture, downloads v0.1.0-beta.2 from GitHub and verifies the [SHA-256 checksum](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/SHA256SUMS) before installing. Downloading requires internet access, `curl` and `sha256sum`. Packages are unsigned. Stop if your system requires a signature.
 
 Linux packages require glibc 2.39 or later. APT and DNF resolve system dependencies. After installation, select **Settings → Context menu → Install**.
 
@@ -120,15 +120,15 @@ Linux packages require glibc 2.39 or later. APT and DNF resolve system dependenc
 (
   set -eu
   case "$(dpkg --print-architecture)" in
-    amd64) cpu=amd64; sha=6f2fd247daded50e77f51d03f0956b4b444d8df35026ea318718a74df6a8794c ;;
-    arm64) cpu=arm64; sha=01413b1780c64c408d2eb65ddbe30c5094632db2a56d02cea7a44f35e67d6311 ;;
+    amd64) cpu=amd64; sha=ddef0d999e0661cc90552fe1be08677ea4308dbb4f04cc09126570b1bed5806d ;;
+    arm64) cpu=arm64; sha=850fea817c2302f01c7f40eb4ff25fa6deb75bc916cfbb10f6969de64c806f9d ;;
     *) echo "No package is available for this architecture." >&2; exit 1 ;;
   esac
   work=$(mktemp -d)
   trap 'rm -rf -- "$work"' EXIT
   cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1
-  pkg="udfora-0.1.0-beta.1-linux-$cpu.deb"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.deb"
   curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
   printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
   sudo apt install "./$pkg"
@@ -141,15 +141,15 @@ Linux packages require glibc 2.39 or later. APT and DNF resolve system dependenc
 (
   set -eu
   case "$(rpm --eval '%{_arch}')" in
-    x86_64) cpu=x86_64; sha=2dd6de31143ea3ef6cb31562feac23d96b953e6221fd3882b6207eb04748c14b ;;
-    aarch64) cpu=aarch64; sha=93c7a24c7c28d06b743acca19204716a06bd23190184ebe3105438c8a84b5f22 ;;
+    x86_64) cpu=x86_64; sha=360198cfcca1b870a2232129a2516ea690f5dca910a93129962e7fec43c31617 ;;
+    aarch64) cpu=aarch64; sha=028deeab2ea3647716ca3bfacfee52066f93c3f4f797613c1568c0e850b986dc ;;
     *) echo "No package is available for this architecture." >&2; exit 1 ;;
   esac
   work=$(mktemp -d)
   trap 'rm -rf -- "$work"' EXIT
   cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1
-  pkg="udfora-0.1.0-beta.1-linux-$cpu.rpm"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.rpm"
   curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
   printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
   sudo dnf install "./$pkg"
@@ -166,15 +166,15 @@ This method installs for your account and adds the menu commands. Check your sof
   command -v update-mime-database >/dev/null || { echo "Install shared-mime-info first."; exit 1; }
   [ "$(getconf LONG_BIT)" = 64 ]
   case "$(uname -m)" in
-    x86_64) cpu=amd64; sha=bdfaa5a7a3a3522a9ca8541ca5d9f4389a0f9f479092e398cc244cccd527323e ;;
-    aarch64) cpu=arm64; sha=1ea6b35c278d1bd824f76ee5e9d398ad30df68419b202479c4c19da8da5c71e9 ;;
+    x86_64) cpu=amd64; sha=425e4bdd1de3145578f90414009d4b71ecf1dc072dceb391c3f8c0c2f52262ca ;;
+    aarch64) cpu=arm64; sha=7f2707f514ca601cc70b0e8860deec2f708e2d56c4c23b6c200184b0293cf68d ;;
     *) echo "No package is available for this architecture." >&2; exit 1 ;;
   esac
   work=$(mktemp -d "$HOME/.udfora-install.XXXXXXXX")
   trap 'rm -rf -- "$work"' EXIT
   cd "$work"
-  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1
-  pkg="udfora-0.1.0-beta.1-linux-$cpu.tar.gz"
+  base=https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2
+  pkg="udfora-0.1.0-beta.2-linux-$cpu.tar.gz"
   curl -q --proto '=https' --proto-redir '=https' -fL -o "$pkg" "$base/$pkg"
   printf '%s  %s\n' "$sha" "$pkg" | sha256sum --check -
   tar -xzf "$pkg"
@@ -194,4 +194,4 @@ The native Iced desktop app, command line and file-manager actions share one Rus
 
 Udfora is available under the [GNU GPL version 3 or later](LICENSE), without warranty. Earlier grants and [third-party notices](THIRD-PARTY-NOTICES.md) remain in effect.
 
-[Matching Linux and Windows source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) · [Contributing](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
+[Matching Linux and Windows source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.2/udfora-0.1.0-beta.2-linux-windows-source.tar.gz) · [Contributing](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
