@@ -87,7 +87,7 @@ jobs:
       - name: Record actual native build host
         run: rustc -vV
       - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-      - run: cargo test --workspace --all-features --locked
+      - run: cargo test --workspace --all-features --locked --no-fail-fast
       - run: cargo build --locked -p udfora-cli -p udfora-desktop
       - run: cargo run --locked -p udfora-cli -- formats
       - name: Check Explorer registration in memory

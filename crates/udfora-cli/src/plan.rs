@@ -239,27 +239,27 @@ fn assign_outputs(sources: Vec<Source>, output_dir: Option<&Path>) -> Vec<Planne
 mod tests {
     use super::*;
 
-    fn outputs(inputs: &[&str], output_dir: Option<&str>) -> Vec<String> {
+    fn outputs(inputs: &[&str], output_dir: Option<&str>) -> Vec<PathBuf> {
         let inputs: Vec<PathBuf> = inputs.iter().map(PathBuf::from).collect();
         plan(&inputs, None, output_dir.map(Path::new), false)
             .unwrap()
             .files
-            .iter()
-            .map(|f| f.output.display().to_string())
+            .into_iter()
+            .map(|f| f.output)
             .collect()
     }
 
     #[test]
     fn output_names_never_collide_with_each_other_or_with_an_input() {
-        assert_eq!(outputs(&["x/a.docx"], None), ["x/a.udf"]);
+        assert_eq!(outputs(&["x/a.docx"], None), ["x/a.udf"].map(PathBuf::from));
         assert_eq!(
             outputs(&["x/a.docx", "x/a.pdf", "x/b.pdf"], None),
-            ["x/a.docx.udf", "x/a.pdf.udf", "x/b.udf"]
+            ["x/a.docx.udf", "x/a.pdf.udf", "x/b.udf"].map(PathBuf::from)
         );
         // The first name would replace the second document of the same call.
         assert_eq!(
             outputs(&["x/a.docx", "x/a.udf"], None),
-            ["x/a.docx.udf", "x/a.udf.udf"]
+            ["x/a.docx.udf", "x/a.udf.udf"].map(PathBuf::from)
         );
         assert_eq!(
             outputs(
@@ -271,12 +271,16 @@ mod tests {
                 "o/DİLEKÇE.udf",
                 "o/dilekc\u{327}e.docx-2.udf"
             ]
+            .map(PathBuf::from)
         );
         assert_eq!(
             outputs(&["x/a.docx", "y/a.docx", "z/a.docx"], Some("o")),
-            ["o/a.docx.udf", "o/a.docx-2.udf", "o/a.docx-3.udf"]
+            ["o/a.docx.udf", "o/a.docx-2.udf", "o/a.docx-3.udf"].map(PathBuf::from)
         );
-        assert_eq!(outputs(&["x/a.docx", "x/./a.docx"], None), ["x/a.udf"]);
+        assert_eq!(
+            outputs(&["x/a.docx", "x/./a.docx"], None),
+            ["x/a.udf"].map(PathBuf::from)
+        );
     }
 
     #[test]
