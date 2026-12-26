@@ -1,0 +1,63 @@
+name: Prepare release candidate (no publication)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Expected version including the v prefix
+        required: true
+        type: string
+        default: v0.1.0-beta.1
+      scope:
+        description: Matching source to review
+        required: true
+        type: choice
+        options:
+          - linux-windows
+          - all-platforms
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check revision, requested version and scope
+        env:
+          REQUESTED: ${{ inputs.version }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "v$(scripts/package-version.sh)" = "$REQUESTED"
+          if [[ "$SCOPE" == all-platforms ]]; then
+            awk -F '\t' '$5=="hold" {print $1, $2; blocked=1} END{if(blocked)exit 3}' \
+              LICENSES/third-party/ASSESSMENT.tsv
+          else
+            test "$SCOPE" = linux-windows
+            # The Linux job constructs the filtered registry and checks its exact contents.
+            test -s LICENSES/third-party/linux-windows.tsv
+          fi
+  rehearsal:
+    needs: preflight
+    uses: ./.github/workflows/ci.yml
+
+  handoff:
+    needs: rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Record the rehearsal only
+        env:
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          {
+            echo "Rehearsed $SCOPE from $GITHUB_SHA. See individual jobs for local checksums."
+            echo 'Verify the exact local deliverables with scripts/verify-dist.sh and --check-holds.'
+            echo 'Nothing was uploaded, signed, tagged or published.'
+          } >> "$GITHUB_STEP_SUMMARY"

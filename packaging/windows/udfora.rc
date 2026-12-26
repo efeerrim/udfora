@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Run the resource compiler from packaging/windows. RT_MANIFEST = 24.
+1 ICON "../assets/udfora.ico"
+1 24 "udfora.manifest"

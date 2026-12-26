@@ -1,0 +1,217 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "udfora-*"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+# The jobs only read the source; nothing here publishes, releases or uploads.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  format:
+    name: Format and scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+      - run: find scripts packaging -name '*.sh' -exec shellcheck {} +
+      - run: scripts/check-package-privacy.sh
+      - run: scripts/test-distribution.sh
+
+  test:
+    name: Clippy and tests (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x64, os: ubuntu-24.04 }
+          - { name: Linux ARM64, os: ubuntu-24.04-arm }
+          - { name: Windows x64, os: windows-2025 }
+          - { name: Windows ARM64, os: windows-11-arm }
+          - { name: macOS Apple silicon, os: macos-15 }
+          - { name: macOS Intel, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Linux desktop libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev libwayland-dev libx11-dev libfontconfig1-dev libgtk-3-dev
+      - name: Require local rendering tests on Linux x64
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-calc fonts-liberation
+          echo "UDFORA_REQUIRE_LIBREOFFICE=1" >> "$GITHUB_ENV"
+      - name: Record actual native build host
+        run: rustc -vV
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo test --workspace --all-features --locked
+      - run: cargo build --locked -p udfora-cli -p udfora-desktop
+      - run: cargo run --locked -p udfora-cli -- formats
+      - name: Check Explorer registration in memory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./packaging/windows/test-menu.ps1
+      - name: Check the build without the HEVC decoder
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          cargo check --locked --workspace --all-targets --no-default-features
+          cargo test --locked --no-default-features -p udfora-convert --test phase03_media heif
+          cargo test --locked --no-default-features -p udfora-cli -p udfora-platform
+          cargo test --locked -p udfora-cli --example third_party_notices
+
+  minimum-rust:
+    name: Oldest supported Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: "1.92" # rust-version in Cargo.toml
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo check --workspace --all-targets --locked
+
+  dependencies:
+    name: Licenses and advisories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check
+          arguments: --locked --all-features
+
+  packages:
+    name: Private packaging check (${{ matrix.name }})
+    if: github.event_name == 'workflow_dispatch'
+    needs: [format, test, minimum-rust, dependencies]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x64, os: ubuntu-24.04, arch: x86_64 }
+          - { name: Linux ARM64, os: ubuntu-24.04-arm, arch: aarch64 }
+          - { name: Windows x64, os: windows-2025, arch: x86_64 }
+          - { name: Windows ARM64, os: windows-11-arm, arch: aarch64 }
+          - { name: macOS Apple silicon, os: macos-15, arch: arm64 }
+          - { name: macOS Intel, os: macos-15-intel, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: "1.100.1"
+          components: rust-docs
+      - name: Verify the source revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show --no-patch --format=%H HEAD
+          scripts/package-version.sh
+      - name: Cache the complete lockfile for the offline notice generator
+        run: |
+          rustc -vV
+          cargo fetch --locked
+      - name: Build and verify Linux packages under a temporary account directory
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev \
+            libx11-dev libfontconfig1-dev libgtk-3-dev binutils jq desktop-file-utils \
+            shared-mime-info xdg-utils libglib2.0-bin rpm rpm2cpio cpio
+          UDFORA_LINUX_PACKAGES=both packaging/linux/build.sh private-build
+          packaging/linux/test.sh private-build
+      - name: Rehearse offline source assembly
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          scripts/source-package.sh private-source
+          scripts/source-package.sh --linux-windows private-build/source
+          (cd private-source && sha256sum --check SHA256SUMS)
+          (cd private-build/source && sha256sum --check SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/rebuild"
+          tar -xzf private-build/source/*.tar.gz -C "$RUNNER_TEMP/rebuild"
+          cd "$RUNNER_TEMP/rebuild"/udfora-*-source
+          sha256sum --quiet --check PROJECT-SHA256SUMS
+          CARGO_HOME="$RUNNER_TEMP/empty-cargo" cargo check --frozen --no-default-features \
+            -p udfora-cli -p udfora-desktop
+      - name: Build unsigned application and verify Finder Services in a temporary home
+        if: runner.os == 'macOS'
+        run: |
+          if [[ $ARCH == arm64 ]]; then
+            rustup target add x86_64-apple-darwin
+            ARCH=universal
+          fi
+          packaging/macos/build.sh private-build "$ARCH"
+          packaging/macos/test-bundle.sh private-build
+      - name: Build unsigned Windows packages with a pinned local copy of NSIS
+        if: runner.os == 'Windows'
+        run: |
+          tools=$(mktemp -d)
+          curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 \
+            'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip' -o "$tools/nsis.zip"
+          (
+            cd "$tools"
+            echo 'ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8  nsis.zip' | sha256sum --check
+            unzip -q nsis.zip
+          )
+          mkdir "$tools/notices"
+          cp "$tools/nsis-3.13/COPYING" "$tools/notices/NSIS.txt"
+          PATH="$tools/nsis-3.13/Bin:$PATH" UDFORA_TOOLCHAIN_NOTICES="$tools/notices" \
+            packaging/windows/build.sh private-build "$ARCH"
+      - name: Check synthetic conversion and collisions in the packaged Windows CLI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = "./target/$env:ARCH-pc-windows-msvc/release/udfora.exe"
+          ./packaging/windows/test-conversion.ps1 -Cli $bin
+      - name: Record local checksums for this run
+        run: |
+          cd private-build
+          if [[ "$RUNNER_OS" == macOS ]]; then shasum -a 256 -c SHA256SUMS
+          else sha256sum --check SHA256SUMS
+          fi
+          cat SHA256SUMS

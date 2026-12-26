@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Udfora
+GenericName=UDF document converter
+GenericName[tr]=UDF belge dönüştürücü
+Comment=Convert documents to UDF on this computer
+Comment[tr]=Belgeleri bu bilgisayarda UDF'ye dönüştürün
+Exec=/usr/bin/udfora-desktop
+Icon=udfora
+Terminal=false
+Categories=Office;
+Keywords=UDF;UYAP;PDF;DOCX;
