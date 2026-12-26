@@ -2,7 +2,7 @@
 
 ## Reporting privately
 
-Contact the project owner through the private repository's maintainer channel or the Security tab if private reporting is enabled. No public mailbox is designated. If no private channel is available, ask for a private reporting channel without describing the issue. Avoid public issue reports for security problems.
+Report a security problem through [GitHub’s private reporting form](https://github.com/efeerrim/udfora/security/advisories/new). Sign in to GitHub to use this channel. If it is unavailable, request a private channel without disclosing the problem. Keep details out of public issues and pull requests.
 
 Include the version or package hash, operating system, conversion mode, which check failed, and the smallest **synthetic** input that illustrates the unexpected behavior. Explain whether a file was written or opened. Omit real documents, patient data, legal details, full paths, XML dumps, PINs, certificates, keys and credentials. Default issue templates are for ordinary problems only.
 
@@ -18,6 +18,6 @@ Include the version or package hash, operating system, conversion mode, which ch
 
 ## Türkçe
 
-Bir güvenlik sorununu proje sahibine özel kanaldan veya etkinse deponun özel güvenlik bildiriminden iletin. Böyle bir kanal yoksa olayın ayrıntılarını yazmadan özel iletişim isteyin. Sürüm, platform, kullanılan mod, beklenen sonuç ve sentetik örnek yeterlidir. Gerçek dosya, kişisel bilgi, dosya yolu, günlük, PIN veya anahtar paylaşmayın.
+Güvenlik sorunlarını GitHub'da oturum açıp [özel bildirim formuyla](https://github.com/efeerrim/udfora/security/advisories/new) iletin. Böyle bir kanal yoksa olayın ayrıntılarını yazmadan özel iletişim isteyin. Sürüm, platform, kullanılan mod, beklenen sonuç ve sentetik örnek yeterlidir. Gerçek dosya, kişisel bilgi, dosya yolu, günlük, PIN veya anahtar paylaşmayın.
 
 Bu geliştirme sürümünü önce sentetik belgelerle deneyin. Hassas belgelerde yerel, eşitlenmeyen bir klasör kullanın. Komut satırı çıktısı dosya adları, XML dökümü belge içeriği taşıyabilir. LibreOffice gereken işlerde [yalıtım koşullarını](docs/LOCAL-RENDERING.md) inceleyin. Açma ve imzalama ayrı uygulamada yapılır. İmzalamadan önce her sayfayı ve özellikle ölçüm değerlerini kaynakla karşılaştırın.

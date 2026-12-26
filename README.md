@@ -1,22 +1,37 @@
+<img align="right" width="82" height="82" src="packaging/assets/udfora.png" alt="">
+
 # Udfora
 
-**[Türkçe](README.tr.md) · [English guide](docs/USAGE-EN.md) · [Installation](docs/PLATFORM-INTEGRATION.md) · [Beta notes](docs/RELEASE-NOTES.md)**
+**[Türkçe kullanım](README.tr.md) · [Download v0.1.0-beta.1](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) · [First conversion](docs/USAGE-EN.md) · [GPL-3.0-or-later](LICENSE)**
 
-Udfora converts documents into unsigned UYAP `.udf` files on your computer. Select files in your file manager, choose **Convert to UDF**, and look beside the originals for the results. The native Iced desktop application and the command-line program use the same Rust engine. Conversion works offline without an account, telemetry or a resident service.
+Convert documents to unsigned UYAP `.udf` files on your own computer. Select one or more files, right-click **Convert to UDF** and find the results next to the originals. The file-manager commands work with the Udfora window closed.
 
-**v0.1.0-beta.1** is an unsigned local candidate. It has not been published. Start with synthetic material. Before filing or signing, open the individual result in the official UYAP Document Editor and compare page order, amounts, tables, small print and images against the original. Udfora neither authenticates nor transfers existing signatures. See [the offline signing procedure](docs/SIGNING.md).
+- **Offline by design.** No account, telemetry, document upload or background service.
+- **16 input families.** Auto checks whether editable content can be preserved, considers page images for complex layouts and stops if required checks fail.
+- **One Rust engine** powers the native Iced desktop app, CLI and context menus. Udfora checks the archive, XML, text positions and document model before writing. It leaves source files intact.
+
+> [!IMPORTANT]
+> Udfora is an independent open-source project. It is not a product of Türkiye’s Ministry of Justice or UYAP and has no official certification. **Before signing or submitting any document**, compare every page, number, table and image with the original in the official UYAP Document Editor. Udfora does not sign documents or transfer existing signatures. Physical signature verification is pending.
 
 ## Install and try it
 
-| Target | Local package and file-manager setup |
-| --- | --- |
-| [Linux](docs/LINUX.md) | Open the RPM on Fedora or the DEB on Ubuntu, Debian or Mint with the system package manager and enable the commands in Settings, or use the per-user archive. Dolphin, Nautilus, Nemo, Thunar and Caja have separate launchers. |
-| [Windows](packaging/windows/README.md) | Use the per-user installer or extract the portable ZIP. On Windows 11 choose **Show more options**. Actual Explorer testing remains open. |
-| [macOS](packaging/macos/README.md) | The universal DMG contains Apple Silicon and Intel builds. Apple Silicon and the Automator actions were exercised. Intel and visible Finder menus need testing. Gatekeeper rejected this unsigned package. Keep protections enabled. |
+All packages are **unsigned**. Experimental targets still need real-device checks. Do not disable system security controls. Start with a synthetic file. [Installation instructions](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/INSTALL.txt) · [SHA-256 checksums](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) · [Release notes](docs/RELEASE-NOTES.md)
 
-After installation, enable the file-manager commands in **Settings** if needed. Try a short, synthetic document first. Keep system security protections enabled. The [manual checks](docs/IMZA-DENEMESI.md) use a synthetic DOCX and a separately saved copy.
+| System | Package | x64 | ARM64 |
+| --- | --- | --- | --- |
+| Ubuntu, Debian, Mint | DEB | [amd64](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.deb) | [arm64](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.deb) · Experimental |
+| Fedora | RPM | [x86_64](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-x86_64.rpm) | [aarch64](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-aarch64.rpm) · Experimental |
+| Linux | Per-user archive | [tar.gz](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-amd64.tar.gz) | [tar.gz](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-arm64.tar.gz) · Experimental |
+| Windows 10 / 11 | Installer | [EXE](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-setup-unsigned.exe) · Experimental | [EXE](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-setup-unsigned.exe) · Experimental |
+| Windows 10 / 11 | Portable | [ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-x86_64-portable-unsigned.zip) · Experimental | [ZIP](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/Udfora-0.1.0-beta.1-aarch64-portable-unsigned.zip) · Experimental |
 
-Use **Settings** to choose language, theme, initial mode, output folder, image quality and queue size. The file-manager commands work with the main window closed and always use Auto. **Convert to UDF and Open** sends a checked file to the selected UDF viewer. If opening fails, the saved result remains available. Choose **Open With** to configure your viewer.
+- [Linux](docs/LINUX.md) · Open your distribution's package, then select **Settings → Context menu**. The per-user installer registers the actions during setup. Dolphin, Nautilus, Nemo, Thunar and Caja use different menus.
+- [Windows](packaging/windows/README.md) · Use the per-user installer, or extract the entire ZIP and open `udfora-desktop.exe`. Look under **Show more options** on Windows 11.
+- [macOS](packaging/macos/README.md) · Source support remains in the project. This beta excludes the DMG pending [redistribution review](docs/LICENSING.md#sdk-derived-files).
+
+**Convert to UDF and Open** asks the configured viewer to open a checked copy. A viewer failure leaves the saved file in place. Use **Open With** to configure your viewer. A file with the same name is protected by default. Some Office layouts require a separate local [LibreOffice](docs/LOCAL-RENDERING.md) installation.
+
+[Matching Linux and Windows source with offline dependencies](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) · [Build instructions](docs/DISTRIBUTION.md#offline-reconstruction) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 ## Conversion and limitations
 
@@ -30,7 +45,7 @@ Use **Settings** to choose language, theme, initial mode, output folder, image q
 | PDF | Text layer | Built in | No OCR or reconstruction of table cells. Forms, hidden or overlapping text and uncertain reading order can block conversion. |
 | TXT | Built in | — | Plain text has no fixed page layout. |
 | PNG, JPEG, TIFF, BMP, WebP | — | Built in | Static images and multipage TIFF. Check scaling and orientation. |
-| HEIC, HEIF | — | Optional `heic` feature | One still HEVC photo. Local test packages omit the decoder pending distribution review. |
+| HEIC, HEIF | — | Optional `heic` feature | One still HEVC photo. Beta packages omit the decoder pending distribution review. |
 | Apple Pages | — | Embedded PDF only | Explicit Visual required. A Quick Look preview can be stale or incomplete. Auto refuses it. |
 
 The default build and all beta packages have 16 input families, including conditional paths. The optional HEVC feature adds a seventeenth. Use `udfora formats` for current availability. Office layout uses a separately installed [LibreOffice](docs/LOCAL-RENDERING.md) in a temporary profile. Udfora never downloads a missing component. The desktop preview estimates layout. The [independent audit](docs/PHASE-03-AUDIT.md) and [earlier device checks](docs/PHASE-05.md) describe measured limits, including page shifts in editable expert reports.

@@ -1,6 +1,6 @@
 # Contributing to Udfora
 
-Start with [the engineering guide](AGENTS.md), [architecture](docs/ARCHITECTURE.md) and [security policy](SECURITY.md). Work locally. This repository is private during validation. No public release or external upload is implied by a successful build.
+Start with [the engineering guide](AGENTS.md), [architecture](docs/ARCHITECTURE.md) and [security policy](SECURITY.md). Issues and pull requests are public. Use synthetic material and remove private information before posting. For security concerns use the private channel in the security policy.
 
 1. Reproduce a specific issue with synthetic inputs. Capture expected content from the source separately from the UDF read-back. Verify that unrelated files and existing outputs remain unchanged. Preserve both positive and negative cases.
 2. Keep conversion in Rust, the GUI in Iced and platform-specific actions outside the engine. Supply Turkish and English strings. Keep accessibility, keyboard use and software rendering working. Never execute embedded scripts or fetch document resources.
@@ -15,4 +15,4 @@ Keep the target version in sync with the Windows manifest. Use [the packaging gu
 
 ## Türkçe
 
-Değişikliği sentetik bir örnek ve hedefli regresyon testiyle gösterin. Kaynak içerik doğruluğunu, UDF yapısını ve resmî editör görüntüsünü ayrı değerlendirin. Arayüz metinlerini iki dilde hazırlayın. Yeni bağımlılıklarda kökeni, lisansları ve dağıtım koşullarını belirtin. İnceleme öncesi FULL denetimini çalıştırın. Hasta bilgileri, dava belgeleri, özel yollar, karşılaştırma arşivleri ve imzalama bilgileri depoya girmemeli.
+Issue ve katkı içerikleri herkese açıktır. Değişikliği sentetik bir örnek ve hedefli regresyon testiyle gösterin. Kaynak içerik doğruluğunu, UDF yapısını ve resmî editör görüntüsünü ayrı değerlendirin. Arayüz metinlerini iki dilde hazırlayın. Yeni bağımlılıklarda kökeni, lisansları ve dağıtım koşullarını belirtin. İnceleme öncesi FULL denetimini çalıştırın. Hasta bilgileri, dava belgeleri, özel yollar, karşılaştırma arşivleri ve imzalama bilgileri depoya girmemeli.

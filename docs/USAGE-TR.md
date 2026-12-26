@@ -6,11 +6,11 @@
 
 ## Kurulum
 
-Yalnız kaynağını bildiğiniz bir deneme paketi kullanın. Paketin özetini yanında bulunan `SHA256SUMS` ile karşılaştırabilirsiniz. Bu kontrol üreticinin kimliğini doğrulamaz.
+[Linux veya Windows paketini](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) seçin. Dosyanın özetini [SHA256SUMS](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) ile karşılaştırın. Paketlerde yayıncı imzası yok. Linux ARM64 ve her iki Windows sürümü deneysel. Kurulum engellenirse güvenlik ayarlarını değiştirmeyin.
 
 - [Linux](LINUX.md) için işlemcinize ve dağıtımınıza uygun DEB veya RPM paketini açın. Udfora'da **Ayarlar → Sağ tıklama menüsü** bölümünden komutları ekleyin. Kullanıcı arşiviyle kurulumda komutlar kurulum sırasında eklenir.
 - [Windows](../packaging/windows/README.md) için kullanıcı kurucusunu çalıştırın veya taşınabilir ZIP'i ayrı bir klasöre çıkarıp `udfora-desktop.exe` dosyasını açın. Windows 11'de **Daha fazla seçenek göster** menüsüne bakın. Gerçek Windows oturumu henüz sınanmadı.
-- [macOS](../packaging/macos/README.md) için universal DMG, Apple Silicon ve Intel uygulamalarını içerir. Apple Silicon üzerinde sınandı. Developer ID imzası ve noter onayı yok. Gatekeeper paketi reddederse durun, güvenlik ayarlarını değiştirmeyin.
+- [macOS](../packaging/macos/README.md) desteği kaynak kodunda korunuyor. Bu beta için DMG dağıtılmıyor.
 
 Dönüşüm için Java, Python, hesap veya internet bağlantısı gerekmez. **Ayarlar** yerel bileşenlerin durumunu gösterir. DOC ve XLS dosyaları ile Office belgelerinin Görsel Koruma işlemi için ayrıca LibreOffice Writer ve Calc gerekir. Bileşenler eksikse güvenilir bir kurulumdan sonra **Yeniden ara** seçeneğini kullanın. Udfora bunları otomatik indirmez. Bu deneme paketlerinde HEIC/HEIF çözücüsü yoktur.
 

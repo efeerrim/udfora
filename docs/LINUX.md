@@ -2,7 +2,7 @@
 
 ## Türkçe
 
-Bu imzasız yerel deneme paketlerini yalnız güvendiğiniz bir kaynaktan kullanın. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
+[Beta paketleri](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) imzasızdır. ARM64 sürümü deneyseldir. Fiziksel ARM64 cihaz testi bekleniyor. Aynı kullanıcı için tek kurulum yöntemi seçin. Dosya yöneticisindeki komutlar Udfora kapalıyken de çalışır.
 
 ### Kullanıcı kurulumu
 
@@ -37,7 +37,7 @@ Kaldırma işlemi Udfora komutlarını siler. Dosya yöneticisinin izlediği ort
 
 ## English
 
-These unsigned packages are for local testing. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
+The [beta packages](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) are unsigned. The ARM64 build is experimental and needs native hardware testing. Use trusted builds and choose one installation method per account. The file-manager commands work with the Udfora window closed.
 
 ### Per-user installation
 
@@ -46,7 +46,7 @@ These unsigned packages are for local testing. Use trusted builds and choose one
 3. Open Udfora from the applications menu and check local rendering components in **Settings**. Close the window. Right-click a sample TXT file, choose **Convert to UDF** and inspect the UDF next to the original.
 4. To update, close Udfora and run the new archive's installer. To remove it, run `uninstall.sh` from the installed directory or the original archive. Documents and personal settings remain. Keep the installation directory for Udfora files only. Setup stops if it encounters unexpected changes.
 
-The checksums detect changed files. They cannot establish who built the package. Local packages omit the HEIC/HEIF decoder. Export affected photos to PNG locally. Install LibreOffice through your software manager for conversions requiring that renderer. Udfora never downloads or installs a component.
+The checksums detect changed files. They cannot establish who built the package. Beta packages omit the HEIC/HEIF decoder. Export affected photos to PNG locally. Install LibreOffice through your software manager for conversions requiring that renderer. Udfora never downloads or installs a component.
 
 ### Fedora, Ubuntu, Debian and Linux Mint
 

@@ -1,6 +1,21 @@
-# Preparing private builds · Özel paket hazırlığı
+# Distribution · Dağıtım
 
-**Current status.** Local build and verification only. No signing, upload or publishing step is enabled. A clean build does not resolve a legal hold. Check the [beta notes](RELEASE-NOTES.md) and [earlier device results](PHASE-05.md), [license record](LICENSING.md) and [line-by-line review](../LICENSES/third-party/ASSESSMENT.tsv).
+[Udfora v0.1.0-beta.1](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) covers Linux and Windows. All packages are **unsigned**. See the [installation instructions](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/INSTALL.txt), [beta notes](RELEASE-NOTES.md), [earlier device results](PHASE-05.md), [licensing record](LICENSING.md) and [line-by-line review](../LICENSES/third-party/ASSESSMENT.tsv).
+
+## Checking the first public beta
+
+1. Download [SHA256SUMS](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS) and the desired files from the same release. Compare each file's SHA-256 with its row. The listed hashes cover the uploaded assets, excluding the checksum file itself.
+2. Use [the Linux and Windows source archive](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) for offline reconstruction. It contains the exact project files, build scripts and a scoped Cargo registry. GitHub's automatic source snapshots contain only project files. Both omit the Apple dependency sources under review. The macOS project code remains available for development.
+3. For the package checks below, start from [the tagged tree](https://github.com/efeerrim/udfora/tree/64a1fdc9c5ef45a6c93cdfe4ab39d7fcf450eef4) and use the original staging names. The tag preserves the build inputs, including the preparation notes that predate publication. Follow the installation instructions on `main` for current download information.
+
+Only the following four asset names changed for GitHub. The bytes, package identities and native version fields are unchanged.
+
+| Release asset | Original staging path |
+| --- | --- |
+| `udfora-0.1.0-beta.1-linux-aarch64.rpm` | `linux-arm64/udfora-0.1.0~beta.1-1.aarch64.rpm` |
+| `udfora-0.1.0-beta.1-linux-arm64.deb` | `linux-arm64/udfora_0.1.0~beta.1_arm64.deb` |
+| `udfora-0.1.0-beta.1-linux-x86_64.rpm` | `linux-x64/udfora-0.1.0~beta.1-1.x86_64.rpm` |
+| `udfora-0.1.0-beta.1-linux-amd64.deb` | `linux-x64/udfora_0.1.0~beta.1_amd64.deb` |
 
 ## 1. Freeze the inputs
 
@@ -106,4 +121,4 @@ The [verifier](../scripts/verify-dist.sh) compares expected paths, package diges
 
 ## Türkçe özet
 
-Tüm paketleri aynı kaynak listesinden üretin. Linux ve Windows için `--linux-windows` ile hazırlanan arşivi ve paketleri birlikte doğrulayın. Özgün bildirimleri koruyun. Aynı kaynağa indirme sırasında ek ücret olmadan erişim sağlayın. Apple kaynak hakları incelenene kadar tüm hedeflerin kaynak arşivini ve DMG'yi paylaşmayın. Özetler yayıncı kimliğini doğrulamaz. İş akışı yayın yapmaz.
+İlk beta için [Linux ve Windows kaynak arşivini](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) kullanın. GitHub'ın otomatik arşivlerinde çevrimdışı derleme için gereken bağımlılıklar yoktur. Etiket, paketlerin derlendiği kaynakları ve o tarihteki hazırlık notlarını korur. Güncel indirme bilgileri için `main` dalına bakın. Tüm paketleri aynı kaynak listesinden üretin. Linux ve Windows için `--linux-windows` ile hazırlanan arşivi ve paketleri birlikte doğrulayın. Özgün bildirimleri koruyun. Aynı kaynağa indirme sırasında ek ücret olmadan erişim sağlayın. Apple kaynak hakları incelenene kadar tüm hedeflerin kaynak arşivini ve DMG'yi paylaşmayın. Özetler yayıncı kimliğini doğrulamaz. İş akışı yayın yapmaz.

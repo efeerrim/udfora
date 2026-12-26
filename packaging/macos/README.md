@@ -1,6 +1,9 @@
 # macOS and Finder
 
-`Udfora-0.1.0-beta.1-universal-unsigned.dmg` · Apple Silicon ve Intel · İmzasız / Unsigned
+> [!NOTE]
+> **v0.1.0-beta.1** için macOS paketi yayımlanmıyor. [Apple SDK kaynaklarının dağıtım hakkı](../../docs/LICENSING.md#sdk-derived-files) açık. Aşağıdaki adımlar yalnız kendi yerel deneme derlemeniz içindir.
+>
+> macOS packages are excluded from this release pending a [source redistribution review](../../docs/LICENSING.md#sdk-derived-files). The following build and test directions apply to private local builds only.
 
 ## Türkçe
 

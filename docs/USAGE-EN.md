@@ -6,11 +6,11 @@ Start with a short, synthetic document in a local folder. A UTF-8 text file cont
 
 ## Install
 
-Use a trusted private test package. The adjacent `SHA256SUMS` can detect file changes. These builds have no publisher signature.
+Get a [Linux or Windows package](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) and compare it with [SHA256SUMS](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/SHA256SUMS). These builds have no publisher signature. Linux ARM64 and Windows on both architectures are experimental. Respect any installation block.
 
 - On [Linux](LINUX.md), open the DEB or RPM for your distribution and processor with the package manager. In Udfora select **Settings → Context menu** and install the commands. The per-user archive registers them during installation.
 - On [Windows](../packaging/windows/README.md), use the per-user installer or extract the entire portable ZIP and open `udfora-desktop.exe`. In Windows 11 choose **Show more options**. Testing in a native Windows session is still needed.
-- The [macOS guide](../packaging/macos/README.md) covers the universal DMG. The Apple Silicon application ran locally. The Intel build still needs a device test. This package has no Developer ID signature or notarization. Stop if Gatekeeper rejects it and leave system protections enabled.
+- [macOS](../packaging/macos/README.md) remains available in source. No DMG is distributed in this beta.
 
 Converting files requires no account, internet connection, Python or Java configuration. **Settings** shows which local components were detected. Both DOC and XLS and the visual conversion of Office files need separately installed LibreOffice filters. Install Writer and Calc from a trusted source if needed, then select **Check again**. Udfora never downloads a missing component. The HEIC/HEIF decoder is omitted from these test packages.
 

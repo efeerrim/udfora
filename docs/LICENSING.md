@@ -1,6 +1,6 @@
 # Licensing and distribution
 
-Udfora's own source code and designs use **GPL-3.0-or-later**. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE). This is an engineering record for maintainers. A public release still requires a separate decision and review of its actual contents.
+Udfora's own source code and designs use **GPL-3.0-or-later**. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE). This is an engineering record for maintainers. The [beta downloads](https://github.com/efeerrim/udfora/releases/tag/v0.1.0-beta.1) cover Linux and Windows. The [matching source](https://github.com/efeerrim/udfora/releases/download/v0.1.0-beta.1/udfora-0.1.0-beta.1-linux-windows-source.tar.gz) contains the project and the reviewed offline registry. macOS packages and the full vendor archive remain excluded.
 
 ## Authority and scope
 
@@ -78,6 +78,6 @@ For the header curve substitute `sctk-adwaita-0.10.1` and the package name `sctk
 
 Udfora'nın kendi kodu ve tasarımları GPL sürüm 3 veya sonraki sürümler kapsamındadır. Hak sahibi bu yetkiyi 26 Aralık 2026'da açıkça teyit etti. Önceki Apache-2.0 kopyalarının hakları devam eder. Üçüncü taraf bileşenlerin kendi koşulları geçerlidir. Yerel dönüşüm belgenin lisansını değiştirmez.
 
-İkili dağıtımdan önce aynı sürümün derleme ve kurulum betikleriyle birlikte gerekli kaynaklarını hazırlayın. İndirmeyle dağıtımda alıcıya aynı yerden, eşdeğer erişimle ve ek ücret almadan kaynak erişimi sağlayın. Uygulanabilir bildirimleri ve lisans metinlerini koruyun. İmza, mağaza, patent ve dağıtım koşullarını ayrıca kontrol edin. Bu depo ve yerel deneme paketleri henüz yayımlanmamıştır.
+İkili dağıtımdan önce aynı sürümün derleme ve kurulum betikleriyle birlikte gerekli kaynaklarını hazırlayın. İndirmeyle dağıtımda alıcıya aynı yerden, eşdeğer erişimle ve ek ücret almadan kaynak erişimi sağlayın. Uygulanabilir bildirimleri ve lisans metinlerini koruyun. İmza, mağaza, patent ve dağıtım koşullarını ayrıca kontrol edin. İlk beta sürümünün dağıtım kapsamı Linux ve Windows ile sınırlıdır.
 
 Apache-2.0 veya MIT'ye geçiş, başka bileşenlerin haklarını değiştirmiyor. Bu nedenle GPL korunuyor. On kaydın bildirimleri tamamlandı. Yedi etkin ve altı yalnız tam kaynak arşivinde bulunan Apple bağlantısının kaynak dağıtım yetkisi ayrıca değerlendirilmelidir. Bu aşamada DMG ile tüm hedefleri içeren arşivi paylaşmayın. Linux ve Windows için ayrılan kaynak paketini, özgün bildirimleri ve yeniden derleme yolunu birlikte sunun.
