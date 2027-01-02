@@ -352,8 +352,8 @@ fn version(ui: Ui) -> Element<'static, Message> {
     column![
         text(concat!("Udfora ", env!("CARGO_PKG_VERSION"))).size(BODY),
         text(ui.tr(
-            "© 2026 Efe · Udfora’yı GPL-3.0-or-later koşullarıyla paylaşabilirsiniz. Garanti verilmez. Lisans ve bileşenler için LICENSE ve THIRD-PARTY-NOTICES.md dosyalarına bakın. UYAP’tan bağımsızdır.",
-            "© 2026 Efe · You may redistribute Udfora under GPL-3.0-or-later. No warranty. See LICENSE and THIRD-PARTY-NOTICES.md for terms and components. Independent of UYAP.",
+            "© 2026-2027 Efe · Udfora’yı GPL-3.0-or-later koşullarıyla paylaşabilirsiniz. Garanti verilmez. Lisans ve bileşenler için LICENSE ve THIRD-PARTY-NOTICES.md dosyalarına bakın. UYAP’tan bağımsızdır.",
+            "© 2026-2027 Efe · You may redistribute Udfora under GPL-3.0-or-later. No warranty. See LICENSE and THIRD-PARTY-NOTICES.md for terms and components. Independent of UYAP.",
         ))
         .size(SMALL)
         .color(ui.palette.text_muted),
